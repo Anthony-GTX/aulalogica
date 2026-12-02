@@ -1,0 +1,179 @@
+UNIDAD: 5
+TITULO: Ciclos: for, while y do-while
+DESCRIPCION: Repite instrucciones sin copiar y pegar: contadores, acumuladores y validación de datos.
+OBJETIVO: Repetir instrucciones con while, for y do-while.
+OBJETIVO: Usar contadores y acumuladores.
+OBJETIVO: Controlar un ciclo con break y continue.
+
+LECCION: El ciclo while
+TEXTO:
+`while` repite un bloque **mientras** la condición sea verdadera. La condición se revisa **antes** de cada vuelta, así que puede ejecutarse cero veces.
+CODIGO:
+```
+int i = 1;
+while (i <= 5) {
+    System.out.println(i);
+    i++;          // sin esto, el ciclo nunca termina
+}
+```
+TEXTO:
+Dos patrones muy comunes:
+- **Contador:** una variable que aumenta de uno en uno (como i).
+- **Acumulador:** una variable que va sumando valores.
+CODIGO:
+```
+int suma = 0;      // acumulador
+int n = 1;         // contador
+while (n <= 100) {
+    suma += n;
+    n++;
+}
+System.out.println(suma);   // 5050
+```
+NOTA: Si la condición nunca se vuelve falsa tienes un **ciclo infinito**. Revisa siempre que algo dentro del ciclo acerque la condición a su fin.
+
+LECCION: El ciclo for
+TEXTO:
+`for` junta en una sola línea las tres partes de un ciclo con contador: **inicio**, **condición** y **actualización**.
+CODIGO:
+```
+for (int i = 1; i <= 10; i++) {
+    System.out.println("7 x " + i + " = " + (7 * i));
+}
+
+for (int i = 10; i >= 1; i--) {   // cuenta regresiva
+    System.out.print(i + " ");
+}
+
+for (int i = 0; i <= 20; i += 5) {  // de 5 en 5: 0 5 10 15 20
+    System.out.print(i + " ");
+}
+```
+TEXTO:
+Úsalo cuando sabes cuántas veces quieres repetir. Usa while cuando la repetición depende de algo que no sabes de antemano (por ejemplo, hasta que el usuario escriba "salir").
+
+LECCION: do-while, break y continue
+TEXTO:
+`do-while` revisa la condición **al final**, así que el bloque se ejecuta **al menos una vez**. Es ideal para pedir un dato hasta que sea válido:
+CODIGO:
+```
+Scanner sc = new Scanner(System.in);
+int nota;
+do {
+    System.out.print("Nota (0-10): ");
+    nota = sc.nextInt();
+} while (nota < 0 || nota > 10);
+```
+TEXTO:
+Dentro de cualquier ciclo puedes usar:
+- `break`: termina el ciclo de inmediato.
+- `continue`: salta lo que queda de esta vuelta y pasa a la siguiente.
+CODIGO:
+```
+for (int i = 1; i <= 10; i++) {
+    if (i % 2 == 0) {
+        continue;   // salta los pares
+    }
+    if (i > 7) {
+        break;      // termina el ciclo
+    }
+    System.out.print(i + " ");   // imprime: 1 3 5 7
+}
+```
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuántas veces se ejecuta el bloque de `for (int i = 0; i < 5; i++)`?
+A: 4
+B: 5
+C: 6
+D: Infinitas
+CORRECTA: B
+EXPLICACION: i toma los valores 0, 1, 2, 3 y 4: son 5 vueltas. Cuando i llega a 5 la condición es falsa.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para sumar los números del 1 al 10.
+CODIGO:
+```
+int suma = 0;
+for (int i = 1; i [[<=]] 10; i++) {
+    suma [[+=]] i;
+}
+```
+EXPLICACION: Con i <= 10 se incluye el 10, y suma += i acumula cada número.
+
+EJERCICIO: frase
+FRASE: El ciclo [[do-while]] siempre se ejecuta al menos una vez.
+OPCIONES: do-while | while | for | switch
+EXPLICACION: do-while revisa la condición al final de cada vuelta.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué imprime este código? `int i = 10; while (i < 5) { System.out.println(i); i++; }`
+A: 10
+B: 10 11 12 13 14
+C: Nada
+D: Un ciclo infinito
+CORRECTA: C
+EXPLICACION: La condición 10 < 5 es falsa desde el inicio, así que el bloque nunca se ejecuta.
+
+EJERCICIO: codigo
+PREGUNTA: Completa la actualización para hacer una cuenta regresiva del 10 al 1.
+CODIGO:
+```
+for (int i = 10; i >= 1; [[i--|--i|i -= 1|i = i - 1]]) {
+    System.out.println(i);
+}
+```
+EXPLICACION: Para contar hacia atrás hay que restar 1 en cada vuelta: i--.
+
+EJERCICIO: frase
+FRASE: La instrucción [[continue]] salta a la siguiente vuelta del ciclo.
+OPCIONES: continue | break | return | skip
+EXPLICACION: continue omite el resto de la vuelta actual; break termina todo el ciclo.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué imprime `for (int i = 1; i <= 3; i++) System.out.print(i * 2 + " ");`?
+A: 1 2 3
+B: 2 4 6
+C: 2 4 6 8
+D: 3 6 9
+CORRECTA: B
+EXPLICACION: i vale 1, 2 y 3, y se imprime el doble de cada uno.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué ocurre con `int i = 0; while (i < 3) { System.out.println(i); }`?
+A: Imprime 0 1 2
+B: No imprime nada
+C: Es un ciclo infinito porque i nunca cambia
+D: No compila
+CORRECTA: C
+EXPLICACION: Falta i++ dentro del ciclo, así que i siempre vale 0 y la condición nunca deja de cumplirse.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para pedir la nota hasta que esté entre 0 y 10.
+CODIGO:
+```
+int nota;
+do {
+    System.out.print("Nota: ");
+    nota = sc.nextInt();
+} [[while]] (nota < 0 || nota > 10);
+```
+EXPLICACION: En un do-while la palabra while va al final, con la condición que hace repetir.
+
+EJERCICIO: frase
+FRASE: La instrucción [[break]] termina un ciclo de inmediato.
+OPCIONES: break | continue | exit | stop
+EXPLICACION: break sale del ciclo; continue solo salta a la siguiente vuelta.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuánto vale suma al terminar? `int suma = 0; for (int i = 1; i <= 4; i++) { suma += i; }`
+A: 4
+B: 6
+C: 10
+D: 16
+CORRECTA: C
+EXPLICACION: 1 + 2 + 3 + 4 = 10.

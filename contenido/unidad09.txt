@@ -1,0 +1,195 @@
+UNIDAD: 9
+TITULO: POO: clases, objetos y encapsulamiento
+DESCRIPCION: Entra a la Programación Orientada a Objetos: modela cosas del mundo real con atributos y comportamientos.
+OBJETIVO: Diferenciar una clase de un objeto.
+OBJETIVO: Crear objetos con constructores y usar this.
+OBJETIVO: Proteger los datos con private, getters y setters.
+
+LECCION: Clases y objetos
+TEXTO:
+Una **clase** es un **molde** que describe cómo es algo: qué datos tiene (**atributos**) y qué puede hacer (**métodos**). Un **objeto** es una cosa concreta creada a partir de ese molde.
+
+Ejemplo: la clase Perro describe a todos los perros; Toby y Luna son dos objetos de esa clase.
+CODIGO:
+```
+// Archivo Perro.java
+public class Perro {
+    String nombre;
+    int edad;
+
+    void ladrar() {
+        System.out.println(nombre + " dice: ¡Guau!");
+    }
+}
+```
+CODIGO:
+```
+// En el main de otra clase
+Perro p1 = new Perro();
+p1.nombre = "Toby";
+p1.edad = 3;
+p1.ladrar();            // Toby dice: ¡Guau!
+
+Perro p2 = new Perro();
+p2.nombre = "Luna";
+p2.ladrar();            // Luna dice: ¡Guau!
+```
+TEXTO:
+- `new Perro()` crea un objeto nuevo (una **instancia**).
+- Con el punto accedes a sus atributos y métodos: `p1.nombre`, `p1.ladrar()`.
+- Cada objeto tiene sus propios valores: cambiar p1 no afecta a p2.
+
+LECCION: Constructores y this
+TEXTO:
+Un **constructor** prepara el objeto al crearlo. Tiene el **mismo nombre que la clase** y **no tiene tipo de retorno**. La palabra `this` se refiere al objeto actual y sirve para diferenciar el atributo del parámetro cuando se llaman igual.
+CODIGO:
+```
+public class Estudiante {
+    private String nombre;
+    private double promedio;
+
+    public Estudiante(String nombre, double promedio) {
+        this.nombre = nombre;        // atributo = parámetro
+        this.promedio = promedio;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + promedio + ")";
+    }
+}
+
+// Uso:
+Estudiante e = new Estudiante("Ana", 9.2);
+System.out.println(e);       // Ana (9.2)
+```
+TEXTO:
+El método `toString()` define cómo se muestra el objeto como texto. Si no lo escribes, Java muestra algo como Estudiante@1b6d3586.
+
+Si no escribes ningún constructor, Java crea uno vacío automáticamente. Puedes escribir varios constructores con distintos parámetros (sobrecarga).
+
+LECCION: Encapsulamiento
+TEXTO:
+**Encapsular** es proteger los datos de un objeto para que nadie los deje en un estado inválido. Se hace así:
+- Los atributos se declaran `private`: solo la propia clase puede tocarlos.
+- Se ofrecen métodos `public` para leerlos (**getters**) o cambiarlos con validación (**setters** u otros métodos).
+CODIGO:
+```
+public class CuentaBancaria {
+    private double saldo;
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public void depositar(double monto) {
+        if (monto > 0) {
+            saldo += monto;
+        }
+    }
+
+    public boolean retirar(double monto) {
+        if (monto > 0 && monto <= saldo) {
+            saldo -= monto;
+            return true;
+        }
+        return false;      // no hay suficiente saldo
+    }
+}
+```
+TEXTO:
+Modificadores de acceso: `public` (todos), `private` (solo la clase), `protected` (la clase, sus hijas y el mismo paquete) y sin modificador (solo el mismo paquete).
+
+Un atributo `static` pertenece a la **clase**, no a cada objeto: todos los objetos lo comparten. Por ejemplo, un contador de cuántos estudiantes se han creado.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué es un objeto?
+A: El archivo .java donde se escribe una clase
+B: Una instancia concreta creada a partir de una clase
+C: Un método que devuelve void
+D: Un tipo de dato primitivo
+CORRECTA: B
+EXPLICACION: La clase es el molde; el objeto es una cosa concreta creada con new a partir de ese molde.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para crear un objeto de la clase Perro.
+CODIGO:
+```
+Perro p = [[new]] Perro();
+```
+EXPLICACION: La palabra new crea una instancia nueva de la clase.
+
+EJERCICIO: frase
+FRASE: La palabra [[this]] se refiere al objeto actual.
+OPCIONES: this | super | self | new
+EXPLICACION: this permite usar los atributos del objeto, por ejemplo this.nombre = nombre.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué característica tiene un constructor?
+A: Siempre devuelve void
+B: Tiene el mismo nombre que la clase y no tiene tipo de retorno
+C: Debe ser private
+D: Solo puede existir uno por clase
+CORRECTA: B
+EXPLICACION: El constructor se llama igual que la clase y no declara tipo de retorno, ni siquiera void.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el getter del atributo nombre.
+CODIGO:
+```
+public String getNombre() {
+    return [[nombre|this.nombre]];
+}
+```
+EXPLICACION: El getter devuelve el valor del atributo privado.
+
+EJERCICIO: frase
+FRASE: Ocultar los atributos con private y acceder a ellos con métodos se llama [[encapsulamiento]].
+OPCIONES: encapsulamiento | herencia | polimorfismo | sobrecarga
+EXPLICACION: El encapsulamiento protege los datos y permite validar los cambios.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué modificador hace que un atributo solo se pueda usar dentro de su propia clase?
+A: `public`
+B: `protected`
+C: `private`
+D: `static`
+CORRECTA: C
+EXPLICACION: private restringe el acceso a la propia clase.
+
+EJERCICIO: opcion
+PREGUNTA: Una CuentaBancaria (como la de la lección) tiene saldo 100. ¿Qué pasa con `retirar(150)`?
+A: El saldo queda en -50
+B: Devuelve false y el saldo sigue en 100
+C: Lanza un error de compilación
+D: El saldo queda en 0
+CORRECTA: B
+EXPLICACION: La validación monto <= saldo falla, así que no se retira nada y el método devuelve false.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el constructor para que guarde el nombre en el atributo.
+CODIGO:
+```
+public Estudiante(String nombre) {
+    [[this]].nombre = nombre;
+}
+```
+EXPLICACION: this.nombre es el atributo y nombre es el parámetro.
+
+EJERCICIO: frase
+FRASE: Un atributo [[static]] pertenece a la clase y lo comparten todos sus objetos.
+OPCIONES: static | private | final | public
+EXPLICACION: Los miembros static son de la clase, no de cada objeto.
+
+EJERCICIO: opcion
+PREGUNTA: Si una clase redefine el método `toString()`, ¿qué muestra `System.out.println(objeto)`?
+A: La dirección de memoria del objeto
+B: El texto que devuelve toString()
+C: El nombre del archivo
+D: Nada
+CORRECTA: B
+EXPLICACION: println usa toString() para convertir el objeto en texto.

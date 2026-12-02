@@ -1,0 +1,198 @@
+UNIDAD: 7
+TITULO: Métodos y recursividad
+DESCRIPCION: Divide tu programa en bloques reutilizables con nombre y aprende a resolver problemas que se llaman a sí mismos.
+OBJETIVO: Declarar y llamar métodos con parámetros y valor de retorno.
+OBJETIVO: Entender el paso por valor y la sobrecarga de métodos.
+OBJETIVO: Escribir métodos recursivos con un caso base.
+
+LECCION: Crear y usar métodos
+TEXTO:
+Un **método** es un bloque de código con nombre que realiza una tarea. Sirve para no repetir código y para que el programa sea más fácil de leer.
+CODIGO:
+```
+public class Calculadora {
+
+    static int sumar(int a, int b) {
+        return a + b;
+    }
+
+    static void saludar(String nombre) {
+        System.out.println("Hola, " + nombre);
+    }
+
+    public static void main(String[] args) {
+        int resultado = sumar(3, 4);   // 7
+        System.out.println(resultado);
+        saludar("Ana");
+    }
+}
+```
+TEXTO:
+Partes de un método:
+- **Tipo de retorno:** qué devuelve (`int`, `double`, `String`...). Si no devuelve nada se usa `void`.
+- **Nombre:** en camelCase y, de preferencia, un verbo: `sumar`, `calcularPromedio`.
+- **Parámetros:** los datos que recibe, entre paréntesis.
+- **return:** entrega el resultado y termina el método.
+
+Por ahora usamos `static` porque llamamos a los métodos desde main sin crear objetos. En la unidad de POO verás métodos sin static.
+
+LECCION: Parámetros, retorno y sobrecarga
+TEXTO:
+Los valores que envías al llamar un método se llaman **argumentos**. En Java los datos primitivos se pasan **por valor**: el método recibe una **copia**, así que cambiarla no afecta a la variable original.
+CODIGO:
+```
+static void duplicar(int x) {
+    x = x * 2;          // solo cambia la copia
+}
+
+// En main:
+int n = 5;
+duplicar(n);
+System.out.println(n);  // sigue siendo 5
+```
+TEXTO:
+La **sobrecarga** permite tener varios métodos con el mismo nombre si reciben **parámetros diferentes**:
+CODIGO:
+```
+static double area(double radio) {               // círculo
+    return Math.PI * radio * radio;
+}
+
+static double area(double base, double altura) { // rectángulo
+    return base * altura;
+}
+```
+TEXTO:
+Java elige cuál usar según los argumentos: `area(2)` llama al primero y `area(3, 4)` al segundo.
+
+Las variables declaradas dentro de un método solo existen dentro de él: eso se llama **alcance** (scope).
+
+LECCION: Recursividad
+TEXTO:
+Un método es **recursivo** cuando se llama a sí mismo. Siempre necesita:
+- Un **caso base**, que devuelve un resultado sin volver a llamarse.
+- Un **caso recursivo**, que se acerca al caso base en cada llamada.
+CODIGO:
+```
+static int factorial(int n) {
+    if (n <= 1) {                  // caso base
+        return 1;
+    }
+    return n * factorial(n - 1);   // caso recursivo
+}
+
+// factorial(4) = 4 * factorial(3)
+//              = 4 * 3 * factorial(2)
+//              = 4 * 3 * 2 * factorial(1)
+//              = 4 * 3 * 2 * 1 = 24
+```
+TEXTO:
+Otro ejemplo clásico es la sucesión de Fibonacci (0, 1, 1, 2, 3, 5, 8...), donde cada número es la suma de los dos anteriores:
+CODIGO:
+```
+static int fibonacci(int n) {
+    if (n < 2) {
+        return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+// fibonacci(6) = 8
+```
+NOTA: Sin caso base, el método se llama infinitamente hasta llenar la memoria de llamadas y Java lanza **StackOverflowError**.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué tipo de retorno se usa en un método que NO devuelve nada?
+A: `null`
+B: `void`
+C: `empty`
+D: `int`
+CORRECTA: B
+EXPLICACION: void indica que el método no devuelve ningún valor.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el método que devuelve el cuadrado de un número.
+CODIGO:
+```
+static int cuadrado(int n) {
+    [[return]] n * n;
+}
+```
+EXPLICACION: return entrega el resultado a quien llamó al método.
+
+EJERCICIO: frase
+FRASE: Todo método recursivo necesita un caso [[base]] para detenerse.
+OPCIONES: base | final | doble | principal
+EXPLICACION: El caso base es la condición que termina las llamadas recursivas.
+
+EJERCICIO: opcion
+PREGUNTA: Con el método factorial de la lección, ¿qué devuelve `factorial(3)`?
+A: 3
+B: 6
+C: 9
+D: 27
+CORRECTA: B
+EXPLICACION: factorial(3) = 3 * 2 * 1 = 6.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el tipo de retorno del método que calcula un promedio con decimales.
+CODIGO:
+```
+static [[double]] promedio(double a, double b) {
+    return (a + b) / 2;
+}
+```
+EXPLICACION: El resultado puede tener decimales, por eso el método devuelve double.
+
+EJERCICIO: frase
+FRASE: Tener varios métodos con el mismo nombre pero con parámetros distintos se llama [[sobrecarga]].
+OPCIONES: sobrecarga | herencia | recursividad | encapsulamiento
+EXPLICACION: Con la sobrecarga Java elige qué versión usar según los argumentos.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: Con `static void cambiar(int x) { x = 10; }`, si escribes `int n = 3; cambiar(n);`, ¿cuánto vale n después?
+A: 3
+B: 10
+C: 0
+D: 13
+CORRECTA: A
+EXPLICACION: El método recibe una copia del valor. Cambiar x no modifica n.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué pasa si un método recursivo no tiene caso base?
+A: Devuelve 0
+B: Se ejecuta una sola vez
+C: Se llama sin fin hasta que ocurre StackOverflowError
+D: El compilador lo corrige
+CORRECTA: C
+EXPLICACION: Sin caso base las llamadas nunca terminan y se agota la memoria de la pila.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el factorial recursivo.
+CODIGO:
+```
+static int factorial(int n) {
+    if (n <= 1) {
+        return [[1]];
+    }
+    return n * [[factorial]](n - 1);
+}
+```
+EXPLICACION: El caso base devuelve 1 y el caso recursivo multiplica n por el factorial de n - 1.
+
+EJERCICIO: frase
+FRASE: Los valores que se envían a un método al llamarlo se llaman [[argumentos]].
+OPCIONES: argumentos | retornos | atributos | clases
+EXPLICACION: En la declaración se llaman parámetros; los valores concretos que envías al llamar son los argumentos.
+
+EJERCICIO: opcion
+PREGUNTA: Con el método fibonacci de la lección, ¿qué devuelve `fibonacci(5)`?
+A: 3
+B: 5
+C: 8
+D: 13
+CORRECTA: B
+EXPLICACION: La sucesión es 0, 1, 1, 2, 3, 5: la posición 5 vale 5.

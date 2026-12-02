@@ -1,0 +1,216 @@
+UNIDAD: 10
+TITULO: Herencia, polimorfismo, interfaces y clases abstractas
+DESCRIPCION: Reutiliza código entre clases parecidas y escribe programas que funcionan con muchos tipos de objetos a la vez.
+OBJETIVO: Crear clases hijas con extends y super.
+OBJETIVO: Aprovechar el polimorfismo al sobrescribir métodos.
+OBJETIVO: Diferenciar clases abstractas e interfaces.
+
+LECCION: Herencia
+TEXTO:
+La **herencia** permite crear una clase nueva (**hija** o subclase) a partir de otra (**padre** o superclase). La hija recibe los atributos y métodos del padre y puede agregar o cambiar los suyos. Se escribe con `extends`.
+CODIGO:
+```
+public class Animal {
+    protected String nombre;
+
+    public Animal(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String sonido() {
+        return "...";
+    }
+}
+```
+CODIGO:
+```
+public class Gato extends Animal {
+
+    public Gato(String nombre) {
+        super(nombre);            // llama al constructor de Animal
+    }
+
+    @Override
+    public String sonido() {      // redefine el método del padre
+        return "Miau";
+    }
+}
+```
+TEXTO:
+- `super(...)` llama al constructor de la clase padre; debe ser la primera línea del constructor.
+- `@Override` indica que el método **sobrescribe** uno del padre (si te equivocas en el nombre, el compilador te avisa).
+- Se dice que un Gato **es un** Animal.
+- En Java una clase solo puede extender **una** clase. Todas las clases heredan, directa o indirectamente, de `Object`.
+
+LECCION: Polimorfismo
+TEXTO:
+**Polimorfismo** significa "muchas formas": una variable del tipo padre puede guardar objetos de cualquier clase hija, y al llamar a un método se ejecuta la versión del objeto real.
+CODIGO:
+```
+public class Perro extends Animal {
+    public Perro(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    public String sonido() {
+        return "Guau";
+    }
+}
+
+// En main:
+Animal[] animales = { new Gato("Michi"), new Perro("Toby") };
+for (Animal a : animales) {
+    System.out.println(a.getNombre() + ": " + a.sonido());
+}
+// Michi: Miau
+// Toby: Guau
+```
+TEXTO:
+El ciclo no necesita saber qué tipo de animal es cada uno: cada objeto responde a su manera. Si mañana agregas una clase Vaca, el ciclo sigue funcionando sin cambios.
+
+LECCION: Clases abstractas e interfaces
+TEXTO:
+Una **clase abstracta** (`abstract`) es una clase incompleta: no se puede crear con `new` y puede tener **métodos abstractos** (sin cuerpo) que las hijas **deben** implementar.
+CODIGO:
+```
+public abstract class Figura {
+    public abstract double area();     // sin cuerpo
+
+    public void describir() {
+        System.out.println("Mi área es " + area());
+    }
+}
+
+public class Circulo extends Figura {
+    private final double radio;
+
+    public Circulo(double radio) {
+        this.radio = radio;
+    }
+
+    @Override
+    public double area() {
+        return Math.PI * radio * radio;
+    }
+}
+```
+TEXTO:
+Una **interfaz** (`interface`) es un **contrato**: lista los métodos que una clase promete tener. Una clase la cumple con `implements` y puede implementar **varias** interfaces a la vez.
+CODIGO:
+```
+public interface Volador {
+    void volar();
+}
+
+public class Avion implements Volador {
+    @Override
+    public void volar() {
+        System.out.println("El avión despega");
+    }
+}
+```
+NOTA: Regla práctica: usa una clase abstracta cuando las hijas comparten código y estado; usa una interfaz cuando quieres que clases muy distintas cumplan un mismo comportamiento.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué palabra clave se usa para que una clase herede de otra?
+A: `implements`
+B: `extends`
+C: `inherits`
+D: `super`
+CORRECTA: B
+EXPLICACION: extends indica la clase padre; implements se usa con interfaces.
+
+EJERCICIO: codigo
+PREGUNTA: Completa la clase hija y la llamada al constructor del padre.
+CODIGO:
+```
+public class Gato [[extends]] Animal {
+    public Gato(String nombre) {
+        [[super]](nombre);
+    }
+}
+```
+EXPLICACION: extends declara la herencia y super(...) llama al constructor de Animal.
+
+EJERCICIO: frase
+FRASE: Una clase [[abstracta]] no se puede crear con new.
+OPCIONES: abstracta | final | pública | estática
+EXPLICACION: Las clases abstractas están incompletas; solo se crean objetos de sus hijas.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuántas clases puede extender directamente una clase en Java?
+A: Ninguna
+B: Solo una
+C: Dos
+D: Todas las que quiera
+CORRECTA: B
+EXPLICACION: Java solo permite herencia simple entre clases. Para combinar comportamientos se usan varias interfaces.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para que Avion cumpla el contrato de la interfaz Volador.
+CODIGO:
+```
+public class Avion [[implements]] Volador {
+    @Override
+    public void volar() {
+        System.out.println("Despegando");
+    }
+}
+```
+EXPLICACION: Las interfaces se cumplen con implements.
+
+EJERCICIO: frase
+FRASE: La anotación @[[Override]] indica que un método redefine otro de la clase padre.
+OPCIONES: Override | Overload | Super | Extends
+EXPLICACION: @Override ayuda al compilador a detectar errores al sobrescribir.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: Con `Animal a = new Gato("Michi");`, ¿qué versión de `sonido()` se ejecuta al llamar `a.sonido()`?
+A: La de Animal, porque la variable es de tipo Animal
+B: La de Gato, porque el objeto real es un Gato
+C: Ninguna, da error
+D: Las dos
+CORRECTA: B
+EXPLICACION: Eso es el polimorfismo: se ejecuta el método del objeto real, no el del tipo de la variable.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuál afirmación sobre interfaces y clases abstractas es correcta?
+A: Una clase puede implementar varias interfaces, pero solo extender una clase
+B: Una interfaz se crea con new
+C: Las clases abstractas no pueden tener métodos con cuerpo
+D: Una clase puede extender varias clases abstractas
+CORRECTA: A
+EXPLICACION: La herencia de clases es simple, pero se pueden implementar muchas interfaces. Las clases abstractas sí pueden tener métodos con cuerpo.
+
+EJERCICIO: codigo
+PREGUNTA: Completa la declaración del método que las hijas de Figura deben implementar.
+CODIGO:
+```
+public abstract class Figura {
+    public [[abstract]] double area();
+}
+```
+EXPLICACION: Un método abstract no tiene cuerpo y obliga a las clases hijas a implementarlo.
+
+EJERCICIO: frase
+FRASE: Todas las clases en Java heredan, directa o indirectamente, de la clase [[Object]].
+OPCIONES: Object | Main | Class | String
+EXPLICACION: Object es la raíz de la jerarquía; de ahí vienen métodos como toString() y equals().
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué hace `super(nombre)` dentro de un constructor?
+A: Crea un objeto nuevo de la clase hija
+B: Llama al constructor de la clase padre
+C: Devuelve el nombre
+D: Llama al método toString()
+CORRECTA: B
+EXPLICACION: super(...) ejecuta el constructor de la superclase para inicializar la parte heredada.

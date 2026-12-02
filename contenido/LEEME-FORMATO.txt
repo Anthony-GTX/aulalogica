@@ -1,0 +1,93 @@
+==========================================================================
+ CÓMO ESCRIBIR O CORREGIR LA MATERIA DE AulaLógica
+==========================================================================
+
+Cada unidad es un archivo de texto en esta carpeta: unidad01.txt, unidad02.txt...
+Puedes editarlos con VS Code (guárdalos en UTF-8) sin tocar el código Java.
+Al abrir la aplicación se leen de nuevo. Si un archivo tiene un error, la
+aplicación te dice el archivo y la línea, y omite esa unidad.
+
+Las líneas que empiezan con # son comentarios.
+Cada línea "clave:" debe ir al inicio de la línea, en MAYÚSCULAS y sin tildes.
+
+--------------------------------------------------------------------------
+1) DATOS DE LA UNIDAD
+--------------------------------------------------------------------------
+UNIDAD: 15
+TITULO: Mi unidad nueva
+DESCRIPCION: Una frase que explica de qué trata.
+OBJETIVO: Lo que el estudiante podrá hacer (puedes poner varios OBJETIVO:).
+
+--------------------------------------------------------------------------
+2) LECCIONES (la materia)
+--------------------------------------------------------------------------
+LECCION: Título de la lección
+TEXTO:
+Párrafos de explicación. Deja una línea en blanco para separar párrafos.
+- Una línea que empieza con guion es una viñeta.
+- Usa **negrita** y `código` dentro del texto.
+CODIGO:
+```
+int x = 5;
+System.out.println(x);
+```
+TEXTO:
+Después de un bloque de código, escribe TEXTO: otra vez para seguir.
+NOTA: Un recuadro destacado con un consejo importante.
+
+--------------------------------------------------------------------------
+3) PRÁCTICA Y EXAMEN
+--------------------------------------------------------------------------
+Primero escribe PRACTICA: y debajo sus ejercicios.
+Luego escribe EXAMEN: y debajo las preguntas del examen final.
+(La nota mínima para aprobar es 70 %.)
+
+PRACTICA:
+
+# --- Opción múltiple (2 a 4 opciones) ---
+EJERCICIO: opcion
+PREGUNTA: ¿Cuánto es 2 + 2?
+A: 3
+B: 4
+C: 5
+D: 22
+CORRECTA: B
+EXPLICACION: 2 + 2 da 4.
+PISTA: (opcional) Una ayuda que el estudiante puede ver en la práctica.
+
+# --- Completar código: los huecos van entre [[ ]] ---
+# Si hay varias respuestas válidas, sepáralas con |   ->   [[i++|i += 1]]
+# Los espacios alrededor de símbolos no importan; las mayúsculas sí.
+EJERCICIO: codigo
+PREGUNTA: Completa para mostrar los números del 1 al 5.
+CODIGO:
+```
+for (int i = 1; i [[<=]] 5; i++) {
+    System.out.[[println]](i);
+}
+```
+EXPLICACION: Con <= se incluye el 5.
+
+# --- Completar la frase con un banco de palabras ---
+EJERCICIO: frase
+FRASE: El método [[main]] es el punto de entrada de un programa.
+OPCIONES: main | start | run | begin
+EXPLICACION: Java empieza a ejecutar el programa por main.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ...
+
+--------------------------------------------------------------------------
+IMPORTANTE
+--------------------------------------------------------------------------
+- Las lecciones y ejercicios se identifican por su POSICIÓN (u01-l1, u01-p3...).
+  Si agregas ejercicios nuevos, ponlos AL FINAL de su sección para no
+  mezclar el progreso que los estudiantes ya guardaron.
+- Un hueco no puede contener | ni ]] (por ejemplo, el operador || no puede
+  ir dentro de [[ ]]; déjalo como texto fijo del código).
+- No empieces una línea de texto con "A:", "B:", "TEXTO:" ni otra clave,
+  porque se interpretaría como una instrucción.
+- Para revisar que todo esté bien, ejecuta las pruebas automáticas
+  (ver README.md): comprueban que cada ejercicio acepte su respuesta correcta.

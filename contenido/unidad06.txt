@@ -1,0 +1,181 @@
+UNIDAD: 6
+TITULO: Arreglos y matrices
+DESCRIPCION: Guarda muchos datos del mismo tipo en una sola variable y recórrelos con ciclos.
+OBJETIVO: Crear arreglos y acceder a sus elementos por índice.
+OBJETIVO: Recorrer arreglos para sumar, promediar y buscar el mayor.
+OBJETIVO: Trabajar con matrices (arreglos de dos dimensiones).
+
+LECCION: ¿Qué es un arreglo?
+TEXTO:
+Un **arreglo** guarda varios valores del **mismo tipo** bajo un solo nombre. Cada valor ocupa una posición numerada llamada **índice**, que empieza en **0**.
+CODIGO:
+```
+int[] notas = new int[4];      // 4 posiciones: [0, 0, 0, 0]
+notas[0] = 9;
+notas[3] = 7;                  // la última posición es la 3
+
+String[] dias = {"Lun", "Mar", "Mié"};
+System.out.println(dias.length);   // 3
+System.out.println(dias[0]);       // Lun
+```
+TEXTO:
+Lo que debes recordar:
+- El tamaño se fija al crearlo y no cambia.
+- `length` (sin paréntesis) indica cuántos elementos tiene.
+- Los índices van de 0 a length - 1.
+- Al crearlo con `new`, los elementos empiezan con un valor por defecto: 0 para números, false para boolean y null para objetos como String.
+NOTA: Si usas un índice fuera del rango (por ejemplo dias[3] en un arreglo de 3 elementos), Java lanza **ArrayIndexOutOfBoundsException**.
+
+LECCION: Recorrer arreglos
+TEXTO:
+Para procesar todos los elementos se usa un ciclo. Con un **for clásico** tienes el índice; con un **for-each** recorres directamente los valores:
+CODIGO:
+```
+double[] notas = {8.5, 9.0, 6.5, 10.0};
+
+double suma = 0;
+for (int i = 0; i < notas.length; i++) {
+    suma += notas[i];
+}
+double promedio = suma / notas.length;   // 8.5
+
+double mayor = notas[0];
+for (double n : notas) {                  // for-each
+    if (n > mayor) {
+        mayor = n;
+    }
+}
+System.out.println("Mayor: " + mayor);    // Mayor: 10.0
+```
+TEXTO:
+La clase `java.util.Arrays` trae utilidades listas para usar:
+CODIGO:
+```
+import java.util.Arrays;
+
+int[] datos = {5, 2, 9, 1};
+Arrays.sort(datos);                            // ordena: [1, 2, 5, 9]
+System.out.println(Arrays.toString(datos));    // muestra: [1, 2, 5, 9]
+```
+
+LECCION: Matrices
+TEXTO:
+Una **matriz** es un arreglo de arreglos: tiene **filas** y **columnas**. Se accede con dos índices: `m[fila][columna]`.
+CODIGO:
+```
+int[][] m = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+System.out.println(m.length);      // 2 filas
+System.out.println(m[0].length);   // 3 columnas
+System.out.println(m[1][2]);       // 6
+
+for (int f = 0; f < m.length; f++) {
+    for (int c = 0; c < m[f].length; c++) {
+        System.out.print(m[f][c] + " ");
+    }
+    System.out.println();
+}
+```
+TEXTO:
+Para recorrer una matriz se usan dos ciclos **anidados**: el de afuera recorre las filas y el de adentro las columnas. Con `new int[3][4]` creas una matriz de 3 filas y 4 columnas llena de ceros.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: Si `int[] a = {5, 8, 2};`, ¿cuánto vale `a[1]`?
+A: 5
+B: 8
+C: 2
+D: Da error
+CORRECTA: B
+EXPLICACION: Los índices empiezan en 0: a[0] es 5, a[1] es 8 y a[2] es 2.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para recorrer todo el arreglo.
+CODIGO:
+```
+for (int i = 0; i < arr.[[length]]; i++) {
+    System.out.println(arr[i]);
+}
+```
+EXPLICACION: length indica cuántos elementos tiene el arreglo (sin paréntesis).
+
+EJERCICIO: frase
+FRASE: El primer elemento de un arreglo está en el índice [[0]].
+OPCIONES: 0 | 1 | -1 | length
+EXPLICACION: En Java los índices empiezan en 0.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué ocurre al leer `a[5]` en un arreglo de 5 elementos?
+A: Devuelve 0
+B: Devuelve el último elemento
+C: Se lanza ArrayIndexOutOfBoundsException
+D: El arreglo crece automáticamente
+CORRECTA: C
+EXPLICACION: Con 5 elementos los índices válidos van de 0 a 4. El índice 5 está fuera del rango.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el for-each que suma todos los números.
+CODIGO:
+```
+int suma = 0;
+for (int n [[:]] numeros) {
+    suma += n;
+}
+```
+EXPLICACION: El for-each se escribe for (tipo variable : arreglo).
+
+EJERCICIO: frase
+FRASE: Si se crea una matriz con new int[3][4], tiene [[3]] filas y 4 columnas.
+OPCIONES: 3 | 4 | 7 | 12
+EXPLICACION: El primer número indica las filas y el segundo las columnas.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Con qué valor empiezan los elementos de `new boolean[3]`?
+A: true
+B: false
+C: null
+D: 0
+CORRECTA: B
+EXPLICACION: Los boolean empiezan en false, los números en 0 y los objetos en null.
+
+EJERCICIO: opcion
+PREGUNTA: Después de `int[] a = {3, 1, 2}; Arrays.sort(a);`, ¿cómo queda a?
+A: {3, 1, 2}
+B: {3, 2, 1}
+C: {1, 2, 3}
+D: {1, 3, 2}
+CORRECTA: C
+EXPLICACION: Arrays.sort ordena de menor a mayor y modifica el mismo arreglo.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para encontrar el número mayor.
+CODIGO:
+```
+int mayor = datos[0];
+for (int n : datos) {
+    if (n [[>]] mayor) {
+        mayor = [[n]];
+    }
+}
+```
+EXPLICACION: Si el elemento actual es mayor que el guardado, pasa a ser el nuevo mayor.
+
+EJERCICIO: frase
+FRASE: Para saber cuántas columnas tiene la fila 0 de la matriz m se escribe m[0].[[length]]
+OPCIONES: length | size | count | length()
+EXPLICACION: Cada fila es un arreglo, así que su tamaño se obtiene con length, sin paréntesis.
+
+EJERCICIO: opcion
+PREGUNTA: Si `int[][] m = {{1, 2, 3}, {4, 5, 6}};`, ¿cuánto vale `m[1][0]`?
+A: 1
+B: 2
+C: 4
+D: 5
+CORRECTA: C
+EXPLICACION: m[1] es la segunda fila {4, 5, 6} y su posición 0 es el 4.

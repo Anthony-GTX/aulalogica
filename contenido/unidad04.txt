@@ -1,0 +1,198 @@
+UNIDAD: 4
+TITULO: Condicionales: if, else y switch
+DESCRIPCION: Enseña a tu programa a tomar decisiones según los datos que recibe.
+OBJETIVO: Escribir decisiones simples y múltiples con if, else if y else.
+OBJETIVO: Combinar condiciones con los operadores lógicos.
+OBJETIVO: Usar switch para elegir entre varios casos.
+
+LECCION: Decisiones con if y else
+TEXTO:
+La instrucción `if` ejecuta un bloque **solo si** una condición es verdadera. Con `else` indicas qué hacer cuando es falsa.
+CODIGO:
+```
+int nota = 8;
+
+if (nota >= 7) {
+    System.out.println("Aprobado");
+} else {
+    System.out.println("Reprobado");
+}
+```
+TEXTO:
+Cuando hay más de dos caminos se encadenan con `else if`. Java revisa las condiciones **en orden** y ejecuta solo la primera que se cumpla:
+CODIGO:
+```
+if (nota >= 9) {
+    System.out.println("Excelente");
+} else if (nota >= 7) {
+    System.out.println("Bien");
+} else if (nota >= 5) {
+    System.out.println("Regular");
+} else {
+    System.out.println("Insuficiente");
+}
+```
+NOTA: La condición siempre va entre paréntesis y debe dar un valor boolean. Usa llaves aunque el bloque tenga una sola línea: evita errores difíciles de ver.
+
+LECCION: Condiciones compuestas
+TEXTO:
+Puedes combinar condiciones con los operadores lógicos:
+- `&&` (y): es verdadero solo si **ambas** condiciones lo son.
+- `||` (o): es verdadero si **al menos una** lo es.
+- `!` (no): invierte el valor.
+CODIGO:
+```
+int edad = 20;
+boolean tieneEntrada = true;
+
+if (edad >= 18 && tieneEntrada) {
+    System.out.println("Puede entrar");
+}
+
+int dia = 7;
+if (dia == 6 || dia == 7) {
+    System.out.println("Fin de semana");
+}
+
+String clave = "java";
+if (clave.equals("java")) {        // los String se comparan con equals
+    System.out.println("Clave correcta");
+}
+
+String estado = (edad >= 18) ? "Mayor de edad" : "Menor de edad";
+```
+TEXTO:
+La última línea usa el **operador ternario** `condición ? valorSiVerdadero : valorSiFalso`, una forma corta de elegir entre dos valores.
+NOTA: Para comparar textos usa `equals`, no `==`. El operador == compara si son el mismo objeto en memoria, no si tienen el mismo contenido.
+
+LECCION: Elegir entre muchos casos con switch
+TEXTO:
+`switch` compara una variable con varios valores posibles. En la forma clásica cada caso termina con `break`; si lo olvidas, se ejecutan también los casos siguientes (esto se llama "caída" o fall-through).
+CODIGO:
+```
+int dia = 3;
+
+switch (dia) {
+    case 1:
+        System.out.println("Lunes");
+        break;
+    case 2:
+        System.out.println("Martes");
+        break;
+    case 3:
+        System.out.println("Miércoles");
+        break;
+    default:
+        System.out.println("Otro día");
+}
+```
+TEXTO:
+Desde Java 14 existe una forma más moderna con flechas `->`, que no necesita break y además puede **devolver un valor**:
+CODIGO:
+```
+String nombre = switch (dia) {
+    case 1 -> "Lunes";
+    case 2 -> "Martes";
+    case 3 -> "Miércoles";
+    case 6, 7 -> "Fin de semana";
+    default -> "Otro día";
+};
+```
+TEXTO:
+`default` se ejecuta cuando ningún caso coincide. switch funciona con enteros, char, String y enumeraciones.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué imprime este código? `int x = 10; if (x > 5) { System.out.println("A"); } else { System.out.println("B"); }`
+A: A
+B: B
+C: AB
+D: Nada
+CORRECTA: A
+EXPLICACION: 10 > 5 es verdadero, así que se ejecuta el bloque del if y se imprime A.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para mostrar "Adulto" si la edad es 18 o más, y "Menor" en otro caso.
+CODIGO:
+```
+if (edad [[>=]] 18) {
+    System.out.println("Adulto");
+} [[else]] {
+    System.out.println("Menor");
+}
+```
+EXPLICACION: La condición edad >= 18 incluye el 18. El bloque else se ejecuta cuando la condición es falsa.
+
+EJERCICIO: frase
+FRASE: Para comparar el contenido de dos String se usa el método [[equals]].
+OPCIONES: equals | == | compare | same
+EXPLICACION: equals compara el contenido; == compara si son el mismo objeto.
+
+EJERCICIO: opcion
+PREGUNTA: En un switch clásico, ¿qué pasa si olvidas el break de un case que coincide?
+A: El programa no compila
+B: Se ejecutan también los casos siguientes
+C: Se ejecuta solo el default
+D: El switch se repite
+CORRECTA: B
+EXPLICACION: Sin break, la ejecución "cae" a los siguientes casos hasta encontrar un break o el final del switch.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el operador ternario para guardar "par" o "impar".
+CODIGO:
+```
+String tipo = (n % 2 == 0) [[?]] "par" [[:]] "impar";
+```
+EXPLICACION: La forma es condición ? valorSiVerdadero : valorSiFalso.
+
+EJERCICIO: frase
+FRASE: En un switch, el bloque [[default]] se ejecuta cuando ningún caso coincide.
+OPCIONES: default | else | otherwise | break
+EXPLICACION: default cumple el mismo papel que el else final de una cadena de if.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: Con la cadena de la lección (9 o más Excelente, 7 o más Bien, 5 o más Regular, si no Insuficiente), ¿qué se imprime si la nota es 6?
+A: Excelente
+B: Bien
+C: Regular
+D: Insuficiente
+CORRECTA: C
+EXPLICACION: 6 >= 9 es falso y 6 >= 7 es falso, pero 6 >= 5 es verdadero: se imprime Regular.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué condición es verdadera solo si x está entre 1 y 10, incluidos ambos?
+A: `x >= 1 && x <= 10`
+B: `x >= 1 || x <= 10`
+C: `1 <= x <= 10`
+D: `x > 1 && x < 10`
+CORRECTA: A
+EXPLICACION: Deben cumplirse las dos condiciones a la vez (&&). La opción C no compila en Java y la D excluye el 1 y el 10.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el switch moderno.
+CODIGO:
+```
+String nombre = switch (dia) {
+    case 1 [[->]] "Lunes";
+    case 2 -> "Martes";
+    [[default]] -> "Otro día";
+};
+```
+EXPLICACION: El switch con flechas usa -> en cada caso, y default cubre los demás valores.
+
+EJERCICIO: frase
+FRASE: El operador && devuelve true solo si [[ambas]] condiciones son verdaderas.
+OPCIONES: ambas | alguna | ninguna | la primera
+EXPLICACION: Con && deben cumplirse todas; con || basta una.
+
+EJERCICIO: opcion
+PREGUNTA: Si `String a = "hola";` y `String b = new String("hola");`, ¿qué devuelve `a.equals(b)`?
+A: true
+B: false
+C: Un error de compilación
+D: null
+CORRECTA: A
+EXPLICACION: equals compara el contenido, y ambos contienen "hola". En cambio a == b daría false, porque son objetos distintos.

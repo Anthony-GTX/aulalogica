@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "AulaLógica (abre el navegador)",
+            "request": "launch",
+            "mainClass": "ec.edu.uta.aulalogica.Main",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "AulaLógica con base de datos (.env)",
+            "request": "launch",
+            "mainClass": "ec.edu.uta.aulalogica.Main",
+            "cwd": "${workspaceFolder}",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Pruebas automáticas",
+            "request": "launch",
+            "mainClass": "ec.edu.uta.aulalogica.pruebas.PruebasAulaLogica",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -1,0 +1,175 @@
+UNIDAD: 3
+TITULO: Entrada/salida y Scanner
+DESCRIPCION: Haz que tus programas conversen con el usuario: muestra resultados con formato y lee datos desde el teclado.
+OBJETIVO: Mostrar información con println, print y printf.
+OBJETIVO: Leer números y textos con la clase Scanner.
+OBJETIVO: Evitar los errores más comunes al leer datos.
+
+LECCION: Mostrar información en la consola
+TEXTO:
+Ya conoces `System.out.println` (muestra y salta de línea) y `System.out.print` (muestra sin saltar). Para dar **formato** se usa `System.out.printf`, que reemplaza marcadores por valores:
+- `%d` para enteros.
+- `%f` para decimales; `%.2f` muestra exactamente 2 decimales.
+- `%s` para textos.
+- `%n` para un salto de línea.
+CODIGO:
+```
+String nombre = "Ana";
+int edad = 19;
+double promedio = 8.756;
+
+System.out.println("Nombre: " + nombre);
+System.out.printf("%s tiene %d años%n", nombre, edad);
+System.out.printf("Promedio: %.2f%n", promedio);   // Promedio: 8.76
+System.out.println("Columna1\tColumna2");
+System.out.println("Ella dijo: \"Hola\"");
+```
+TEXTO:
+Las **secuencias de escape** permiten escribir caracteres especiales dentro de un texto: `\n` (salto de línea), `\t` (tabulación), `\"` (comillas) y `\\` (barra invertida).
+NOTA: printf usa la configuración regional de tu computadora. Si tu sistema usa coma decimal, verás 8,76 en lugar de 8.76. Las dos formas son correctas.
+
+LECCION: Leer datos con Scanner
+TEXTO:
+La clase **Scanner** (del paquete `java.util`) lee lo que el usuario escribe en el teclado (`System.in`).
+CODIGO:
+```
+import java.util.Scanner;
+
+public class Saludo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("¿Cómo te llamas? ");
+        String nombre = sc.nextLine();
+
+        System.out.print("¿Cuántos años tienes? ");
+        int edad = sc.nextInt();
+
+        System.out.println("Hola, " + nombre + ". El próximo año tendrás " + (edad + 1));
+        sc.close();
+    }
+}
+```
+TEXTO:
+Métodos más usados de Scanner:
+- `nextLine()` lee una línea completa de texto, con espacios.
+- `next()` lee una sola palabra (hasta el primer espacio).
+- `nextInt()` lee un entero y `nextDouble()` un decimal.
+- `nextBoolean()` lee true o false.
+
+Al terminar, `sc.close()` libera el teclado.
+
+LECCION: Errores comunes al leer datos
+TEXTO:
+**1. El salto de línea pendiente.** `nextInt()` lee el número, pero deja en espera el Enter que escribió el usuario. Si después llamas a `nextLine()`, este lee ese Enter y devuelve un texto vacío. La solución es consumirlo:
+CODIGO:
+```
+System.out.print("Edad: ");
+int edad = sc.nextInt();      // el Enter queda pendiente
+sc.nextLine();                // lo consumimos
+
+System.out.print("Nombre completo: ");
+String nombre = sc.nextLine(); // ahora sí lee el nombre
+```
+TEXTO:
+**2. Escribir texto donde se espera un número.** Si el programa ejecuta `nextInt()` y el usuario escribe "hola", Java lanza una **InputMismatchException**. Aprenderás a manejarla en la unidad de excepciones.
+
+**3. Convertir textos en números.** A veces tienes un número dentro de un String. Para convertirlo:
+CODIGO:
+```
+int cantidad = Integer.parseInt("42");      // 42
+double precio = Double.parseDouble("3.5");  // 3.5
+String texto = String.valueOf(99);          // "99"
+```
+NOTA: nextDouble() también depende de la configuración regional: en algunos equipos hay que escribir 3,5 en lugar de 3.5.
+
+PRACTICA:
+
+EJERCICIO: codigo
+PREGUNTA: Completa para poder leer datos desde el teclado.
+CODIGO:
+```
+import java.util.[[Scanner]];
+
+Scanner sc = new Scanner([[System.in]]);
+```
+EXPLICACION: Scanner está en java.util y System.in representa el teclado.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué método de Scanner lee una línea completa de texto, incluidos los espacios?
+A: `next()`
+B: `nextLine()`
+C: `nextInt()`
+D: `read()`
+CORRECTA: B
+EXPLICACION: nextLine() lee hasta el final de la línea; next() solo lee hasta el primer espacio.
+
+EJERCICIO: frase
+FRASE: En printf, el formato %.2f muestra un número con [[dos]] decimales.
+OPCIONES: dos | tres | cero | veinte
+EXPLICACION: El número después del punto indica cuántos decimales se muestran.
+
+EJERCICIO: opcion
+PREGUNTA: El programa ejecuta `sc.nextInt()` y el usuario escribe "hola". ¿Qué pasa?
+A: Se guarda 0
+B: Se lanza una InputMismatchException
+C: Se guarda el texto "hola"
+D: Se ignora y sigue esperando
+CORRECTA: B
+EXPLICACION: nextInt() espera un número entero; si recibe otra cosa lanza InputMismatchException.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para mostrar el total con exactamente dos decimales.
+CODIGO:
+```
+System.out.printf("Total: [[%.2f]]%n", total);
+```
+EXPLICACION: %.2f da formato a un número decimal con dos cifras después del punto.
+
+EJERCICIO: frase
+FRASE: La secuencia de escape [[\t]] inserta una tabulación dentro de un texto.
+OPCIONES: \t | \n | %d | //
+EXPLICACION: \t es tabulación y \n es salto de línea.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué paquete hay que importar para usar Scanner?
+A: `java.io`
+B: `java.util`
+C: `java.lang`
+D: `java.text`
+CORRECTA: B
+EXPLICACION: Scanner pertenece a java.util, por eso se escribe import java.util.Scanner;
+
+EJERCICIO: opcion
+PREGUNTA: Después de `int n = sc.nextInt();` se llama a `sc.nextLine()` y devuelve un texto vacío. ¿Por qué?
+A: Porque nextInt() deja pendiente el salto de línea (Enter)
+B: Porque el Scanner está cerrado
+C: Porque n vale 0
+D: Porque falta el import
+CORRECTA: A
+EXPLICACION: nextInt() no consume el Enter; el siguiente nextLine() lo lee y devuelve una línea vacía.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para leer un entero y luego un decimal.
+CODIGO:
+```
+int edad = sc.[[nextInt]]();
+double estatura = sc.[[nextDouble]]();
+```
+EXPLICACION: nextInt() lee enteros y nextDouble() lee números con decimales.
+
+EJERCICIO: frase
+FRASE: En printf se usa %d para enteros y %[[s]] para textos.
+OPCIONES: s | f | d | n
+EXPLICACION: %s representa un String; %f es para decimales y %n es un salto de línea.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué instrucción convierte el texto "25" en el número entero 25?
+A: `Integer.parseInt("25")`
+B: `String.valueOf(25)`
+C: `"25".toInt()`
+D: `(int) "25"`
+CORRECTA: A
+EXPLICACION: Integer.parseInt convierte un String en int. String.valueOf hace lo contrario.

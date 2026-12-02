@@ -1,0 +1,166 @@
+UNIDAD: 1
+TITULO: Pensamiento computacional y algoritmos
+DESCRIPCION: Antes de escribir código hay que aprender a pensar el problema: dividirlo, ordenar los pasos y comprobar que la solución tiene sentido.
+OBJETIVO: Explicar qué es un algoritmo y cuáles son sus características.
+OBJETIVO: Identificar las entradas, el proceso y las salidas de un problema.
+OBJETIVO: Escribir algoritmos en pseudocódigo y comprobarlos con una prueba de escritorio.
+
+LECCION: ¿Qué es el pensamiento computacional?
+TEXTO:
+El **pensamiento computacional** es una forma ordenada de resolver problemas para que una computadora pueda ayudarnos. No se trata de memorizar comandos, sino de **pensar con orden**.
+
+Tiene cuatro pilares:
+- **Descomposición:** dividir un problema grande en partes pequeñas.
+- **Reconocimiento de patrones:** notar lo que se repite o se parece a algo que ya resolviste.
+- **Abstracción:** quedarte con lo importante e ignorar los detalles que no afectan al resultado.
+- **Algoritmo:** escribir los pasos exactos y ordenados para llegar a la solución.
+
+Ejemplo: organizar una fiesta. La **descompones** (invitados, comida, música), **reconoces patrones** (cada invitado recibe la misma invitación), **abstraes** (el color de los platos no importa para calcular cuánta comida comprar) y escribes el **algoritmo** con los pasos.
+NOTA: Programar es, sobre todo, pensar. Java es solo la forma de escribir lo que ya pensaste.
+
+LECCION: Algoritmos: entrada, proceso y salida
+TEXTO:
+Un **algoritmo** es una secuencia **finita**, **ordenada** y **precisa** de pasos para resolver un problema.
+- **Finito:** termina en algún momento.
+- **Ordenado:** cada paso tiene su lugar; cambiar el orden puede cambiar el resultado.
+- **Preciso:** cada paso dice exactamente qué hacer, sin ambigüedades.
+
+Casi todo algoritmo tiene tres partes:
+- **Entrada:** los datos que recibe (por ejemplo, la base y la altura).
+- **Proceso:** lo que hace con esos datos (multiplicarlos).
+- **Salida:** el resultado que entrega (el área).
+
+Algoritmo en lenguaje natural para calcular el área de un rectángulo:
+CODIGO:
+```
+1. Inicio
+2. Pedir la base
+3. Pedir la altura
+4. Calcular area = base * altura
+5. Mostrar area
+6. Fin
+```
+TEXTO:
+Entradas: base y altura. Proceso: multiplicar. Salida: el área. Si cambias el orden y muestras el área antes de calcularla, el algoritmo deja de funcionar: por eso el orden importa.
+
+LECCION: Pseudocódigo y prueba de escritorio
+TEXTO:
+El **pseudocódigo** es una forma de escribir algoritmos con palabras sencillas, parecidas a un lenguaje de programación, pero sin preocuparse por la sintaxis exacta. Sirve para planear antes de programar.
+CODIGO:
+```
+Algoritmo Mayor
+  Leer a
+  Leer b
+  Si a > b Entonces
+    Escribir "El mayor es ", a
+  SiNo
+    Escribir "El mayor es ", b
+  FinSi
+FinAlgoritmo
+```
+TEXTO:
+Una **prueba de escritorio** consiste en ejecutar el algoritmo "a mano", con datos concretos, anotando el valor de cada variable en cada paso. Con a = 4 y b = 9: la condición 4 > 9 es falsa, así que se ejecuta el SiNo y se muestra "El mayor es 9".
+
+Prueba siempre con varios tipos de datos:
+- Un caso **normal**: 4 y 9.
+- Un caso **límite**: valores iguales, como 5 y 5. La condición 5 > 5 es falsa y se muestra b, que también es correcto.
+- Un caso **raro**: números negativos, como -3 y -8.
+NOTA: Si tu algoritmo falla en la prueba de escritorio, también fallará en Java. Corregirlo en papel es mucho más rápido.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuál de estas características NO es obligatoria en un algoritmo?
+A: Ser finito (terminar en algún momento)
+B: Tener los pasos en orden
+C: Estar escrito en un lenguaje de programación
+D: Ser preciso, sin ambigüedades
+CORRECTA: C
+EXPLICACION: Un algoritmo puede escribirse en lenguaje natural, en pseudocódigo o como diagrama. Lo obligatorio es que sea finito, ordenado y preciso.
+
+EJERCICIO: frase
+FRASE: Dividir un problema grande en partes más pequeñas se llama [[descomposición]].
+OPCIONES: descomposición | abstracción | compilación | iteración
+EXPLICACION: La descomposición es el primer pilar del pensamiento computacional: resolver partes pequeñas es más fácil que atacar todo a la vez.
+
+EJERCICIO: opcion
+PREGUNTA: En un algoritmo que calcula el promedio de tres notas, ¿cuáles son las entradas?
+A: El promedio
+B: Las tres notas
+C: La suma dividida para tres
+D: El mensaje "Aprobado"
+CORRECTA: B
+EXPLICACION: Las entradas son los datos que recibe el algoritmo: las tres notas. Sumar y dividir es el proceso; el promedio es la salida.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el pseudocódigo para que muestre el **mayor** de dos números.
+CODIGO:
+```
+Leer a
+Leer b
+Si a [[>]] b Entonces
+  Escribir a
+SiNo
+  Escribir [[b]]
+FinSi
+```
+EXPLICACION: Si a es mayor que b se muestra a; en caso contrario se muestra b.
+
+EJERCICIO: frase
+FRASE: Ejecutar un algoritmo a mano, anotando el valor de cada variable, se llama prueba de [[escritorio]].
+OPCIONES: escritorio | compilación | memoria | pantalla
+EXPLICACION: La prueba de escritorio permite encontrar errores de lógica antes de programar.
+
+EJERCICIO: opcion
+PREGUNTA: Quedarse solo con lo esencial de un problema e ignorar los detalles que no importan es...
+A: Abstracción
+B: Descomposición
+C: Reconocimiento de patrones
+D: Compilación
+CORRECTA: A
+EXPLICACION: La abstracción consiste en quedarse con lo importante. Para calcular el costo de un viaje, por ejemplo, no importa el color del bus.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: Un algoritmo es...
+A: Un programa que solo funciona en Java
+B: Una secuencia finita, ordenada y precisa de pasos para resolver un problema
+C: Un error que aparece al compilar
+D: Un tipo de computadora
+CORRECTA: B
+EXPLICACION: Esa es la definición de algoritmo. No depende de ningún lenguaje de programación.
+
+EJERCICIO: opcion
+PREGUNTA: En el algoritmo que calcula el área de un círculo, ¿qué parte es "multiplicar π por el radio al cuadrado"?
+A: La entrada
+B: La salida
+C: El proceso
+D: Ninguna de las anteriores
+CORRECTA: C
+EXPLICACION: El cálculo es el proceso. El radio es la entrada y el área que se muestra es la salida.
+
+EJERCICIO: frase
+FRASE: Darse cuenta de que varios problemas se parecen y se resuelven igual es el pilar de reconocimiento de [[patrones]].
+OPCIONES: patrones | variables | errores | algoritmos
+EXPLICACION: Reconocer patrones permite reutilizar soluciones que ya conoces.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el algoritmo que calcula el área de un rectángulo.
+CODIGO:
+```
+Leer base
+Leer altura
+area = base [[*]] altura
+Escribir [[area]]
+```
+EXPLICACION: El área de un rectángulo es base por altura, y la salida es la variable area.
+
+EJERCICIO: opcion
+PREGUNTA: Haces la prueba de escritorio del algoritmo "Mayor" con a = 7 y b = 7. Si la condición es `a > b`, ¿qué se muestra?
+A: 7, porque se ejecuta el SiNo y se muestra b
+B: Nada, porque el algoritmo falla
+C: Un error de compilación
+D: 14
+CORRECTA: A
+EXPLICACION: 7 > 7 es falso, así que se ejecuta el SiNo y se muestra b, que vale 7. Es un caso límite que el algoritmo maneja bien.

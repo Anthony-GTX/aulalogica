@@ -1,0 +1,200 @@
+UNIDAD: 12
+TITULO: Excepciones y archivos
+DESCRIPCION: Haz programas que no se caen ante datos inesperados y que guardan información en archivos.
+OBJETIVO: Capturar errores con try, catch y finally.
+OBJETIVO: Lanzar y declarar excepciones propias.
+OBJETIVO: Leer y escribir archivos de texto.
+
+LECCION: Capturar excepciones
+TEXTO:
+Una **excepción** es un error que ocurre mientras el programa se ejecuta. Si nadie la maneja, el programa se detiene y muestra un mensaje en rojo. Con `try` y `catch` puedes atraparla y reaccionar:
+CODIGO:
+```
+try {
+    int resultado = 10 / 0;
+    System.out.println(resultado);
+} catch (ArithmeticException e) {
+    System.out.println("No se puede dividir para cero: " + e.getMessage());
+} finally {
+    System.out.println("Esto se ejecuta siempre");
+}
+```
+TEXTO:
+- `try` contiene el código que podría fallar.
+- `catch (TipoDeExcepcion e)` se ejecuta solo si ocurre ese tipo de error.
+- `finally` se ejecuta **siempre**, haya o no error (útil para liberar recursos).
+
+Excepciones frecuentes:
+- `ArithmeticException`: división entera para cero.
+- `NullPointerException`: usar un objeto que vale null.
+- `ArrayIndexOutOfBoundsException`: índice fuera del arreglo.
+- `NumberFormatException`: convertir en número un texto que no lo es, como Integer.parseInt("hola").
+- `InputMismatchException`: Scanner recibe un dato del tipo equivocado.
+
+LECCION: Lanzar excepciones propias
+TEXTO:
+Con `throw` puedes lanzar una excepción cuando detectas un dato inválido:
+CODIGO:
+```
+static void retirar(double saldo, double monto) {
+    if (monto > saldo) {
+        throw new IllegalArgumentException("Saldo insuficiente");
+    }
+    // ... continuar con el retiro
+}
+```
+TEXTO:
+Hay dos grandes grupos:
+- **No verificadas** (heredan de RuntimeException): el compilador no obliga a manejarlas. Ejemplos: NullPointerException, IllegalArgumentException.
+- **Verificadas** (checked): el compilador **obliga** a capturarlas con try-catch o a declararlas con `throws`. Ejemplo: IOException.
+
+También puedes crear tu propia excepción heredando de Exception:
+CODIGO:
+```
+public class EdadInvalidaException extends Exception {
+    public EdadInvalidaException(String mensaje) {
+        super(mensaje);
+    }
+}
+
+static void registrar(int edad) throws EdadInvalidaException {
+    if (edad < 0) {
+        throw new EdadInvalidaException("La edad no puede ser negativa");
+    }
+}
+```
+TEXTO:
+Quien llame a registrar debe usar try-catch o volver a declarar throws EdadInvalidaException.
+
+LECCION: Leer y escribir archivos
+TEXTO:
+El paquete `java.nio.file` facilita trabajar con archivos. `Path` representa la ruta y `Files` tiene métodos para leer y escribir:
+CODIGO:
+```
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+Path ruta = Path.of("notas.txt");
+try {
+    Files.writeString(ruta, "Ana,9\nLuis,8\n");       // crea o reemplaza el archivo
+    List<String> lineas = Files.readAllLines(ruta);   // una línea por elemento
+    for (String linea : lineas) {
+        String[] partes = linea.split(",");
+        System.out.println(partes[0] + " sacó " + partes[1]);
+    }
+} catch (IOException e) {
+    System.out.println("Error con el archivo: " + e.getMessage());
+}
+```
+TEXTO:
+IOException es verificada, por eso el compilador exige el try-catch.
+
+Para archivos grandes se lee línea por línea con un BufferedReader dentro de un **try-with-resources**, que cierra el archivo automáticamente al terminar:
+CODIGO:
+```
+try (BufferedReader br = Files.newBufferedReader(ruta)) {
+    String linea;
+    while ((linea = br.readLine()) != null) {
+        System.out.println(linea);
+    }
+} catch (IOException e) {
+    System.out.println("No se pudo leer: " + e.getMessage());
+}
+```
+NOTA: Esta misma aplicación guarda tu progreso y tu gato en archivos de la carpeta "datos". ¡Ya usaste lo que aprendiste aquí!
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué excepción produce `int x = 10 / 0;`?
+A: NullPointerException
+B: ArithmeticException
+C: NumberFormatException
+D: Ninguna, x vale 0
+CORRECTA: B
+EXPLICACION: La división entera para cero lanza ArithmeticException.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para atrapar el error de conversión.
+CODIGO:
+```
+try {
+    int n = Integer.parseInt(texto);
+} [[catch]] (NumberFormatException e) {
+    System.out.println("Eso no es un número");
+}
+```
+EXPLICACION: Después del bloque try va catch con el tipo de excepción que quieres atrapar.
+
+EJERCICIO: frase
+FRASE: El bloque [[finally]] se ejecuta siempre, haya o no una excepción.
+OPCIONES: finally | catch | try | throw
+EXPLICACION: finally sirve para tareas que deben ocurrir pase lo que pase, como cerrar recursos.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué excepción lanza `Integer.parseInt("hola")`?
+A: NumberFormatException
+B: ArithmeticException
+C: IOException
+D: ArrayIndexOutOfBoundsException
+CORRECTA: A
+EXPLICACION: "hola" no se puede convertir en número, así que se lanza NumberFormatException.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para lanzar una excepción cuando el dato es inválido.
+CODIGO:
+```
+if (edad < 0) {
+    throw [[new]] IllegalArgumentException("Edad inválida");
+}
+```
+EXPLICACION: Una excepción es un objeto: se crea con new y se lanza con throw.
+
+EJERCICIO: frase
+FRASE: Las excepciones [[verificadas]] deben capturarse con try-catch o declararse con throws.
+OPCIONES: verificadas | no verificadas | aritméticas | nulas
+EXPLICACION: El compilador obliga a manejar las excepciones verificadas (checked), como IOException.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué palabra se escribe en la firma de un método para indicar que puede lanzar una excepción verificada?
+A: `throw`
+B: `throws`
+C: `catch`
+D: `finally`
+CORRECTA: B
+EXPLICACION: throws va en la declaración del método; throw es la instrucción que lanza la excepción.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Para qué sirve un try-with-resources?
+A: Para repetir un bloque si falla
+B: Para cerrar automáticamente recursos como archivos al terminar
+C: Para ignorar todas las excepciones
+D: Para crear archivos nuevos
+CORRECTA: B
+EXPLICACION: Los recursos declarados entre paréntesis se cierran solos, aunque ocurra un error.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para leer todas las líneas del archivo.
+CODIGO:
+```
+List<String> lineas = Files.[[readAllLines]](ruta);
+```
+EXPLICACION: Files.readAllLines devuelve una lista con cada línea del archivo.
+
+EJERCICIO: frase
+FRASE: IOException es una excepción [[verificada]], por eso el compilador obliga a manejarla.
+OPCIONES: verificada | no verificada | aritmética | opcional
+EXPLICACION: IOException hereda de Exception y no de RuntimeException, así que es verificada.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué excepción ocurre con `String s = null; s.length();`?
+A: ArithmeticException
+B: NumberFormatException
+C: NullPointerException
+D: Ninguna, devuelve 0
+CORRECTA: C
+EXPLICACION: s no apunta a ningún objeto, así que no se puede llamar a sus métodos.

@@ -1,0 +1,196 @@
+UNIDAD: 11
+TITULO: Colecciones: ArrayList, HashMap, Set y genéricos
+DESCRIPCION: Cuando no sabes cuántos datos tendrás, las colecciones crecen solas y te ayudan a buscarlos rápido.
+OBJETIVO: Usar ArrayList para listas que crecen.
+OBJETIVO: Guardar pares clave-valor con HashMap.
+OBJETIVO: Evitar duplicados con Set y entender los genéricos.
+
+LECCION: Listas con ArrayList
+TEXTO:
+Un `ArrayList` es como un arreglo que **crece y se achica solo**. Entre `< >` se indica el tipo de dato que guarda (eso es un **genérico**).
+CODIGO:
+```
+import java.util.ArrayList;
+import java.util.List;
+
+List<String> nombres = new ArrayList<>();
+nombres.add("Ana");
+nombres.add("Luis");
+nombres.add("Eva");
+
+System.out.println(nombres.size());      // 3
+System.out.println(nombres.get(1));      // Luis
+nombres.set(0, "Ana María");             // reemplaza la posición 0
+nombres.remove("Luis");                  // elimina por valor
+System.out.println(nombres.contains("Eva"));   // true
+System.out.println(nombres);             // [Ana María, Eva]
+
+for (String n : nombres) {
+    System.out.println(n);
+}
+```
+TEXTO:
+- `size()` da la cantidad de elementos (no length).
+- `get(i)` y `set(i, valor)` trabajan con índices desde 0.
+- Las colecciones no guardan primitivos: en lugar de int se usa su clase envoltorio `Integer` (y `Double`, `Boolean`, `Character`...). Java convierte automáticamente entre int e Integer.
+CODIGO:
+```
+List<Integer> numeros = new ArrayList<>();   // List<int> NO compila
+numeros.add(10);
+numeros.add(20);
+numeros.add(30);
+numeros.remove(0);      // con un int, elimina por ÍNDICE: queda [20, 30]
+```
+
+LECCION: Diccionarios con HashMap
+TEXTO:
+Un `HashMap` guarda **pares clave-valor**, como un diccionario. Cada clave es **única** y sirve para encontrar su valor rápidamente.
+CODIGO:
+```
+import java.util.HashMap;
+import java.util.Map;
+
+Map<String, Integer> edades = new HashMap<>();
+edades.put("Ana", 19);
+edades.put("Luis", 21);
+edades.put("Ana", 20);                 // la clave ya existe: reemplaza el valor
+
+System.out.println(edades.get("Ana"));                  // 20
+System.out.println(edades.getOrDefault("Eva", 0));      // 0
+System.out.println(edades.containsKey("Luis"));         // true
+
+for (Map.Entry<String, Integer> e : edades.entrySet()) {
+    System.out.println(e.getKey() + " tiene " + e.getValue());
+}
+```
+TEXTO:
+- `put` agrega o reemplaza; `get` devuelve el valor o null si la clave no existe.
+- `HashMap` no garantiza ningún orden al recorrerlo. Si necesitas el orden de inserción usa `LinkedHashMap`, y si lo quieres ordenado por clave usa `TreeMap`.
+
+LECCION: Conjuntos y genéricos
+TEXTO:
+Un `Set` es una colección **sin elementos repetidos**. `HashSet` es el más rápido; `TreeSet` mantiene los elementos **ordenados**.
+CODIGO:
+```
+import java.util.HashSet;
+import java.util.Set;
+
+Set<String> colores = new HashSet<>();
+colores.add("rojo");
+colores.add("azul");
+colores.add("rojo");                  // no se agrega: ya existe
+System.out.println(colores.size());   // 2
+```
+TEXTO:
+Los **genéricos** permiten escribir clases que funcionan con cualquier tipo, manteniendo la seguridad de tipos. La `T` es un "tipo por definir":
+CODIGO:
+```
+public class Caja<T> {
+    private T contenido;
+
+    public void guardar(T valor) {
+        contenido = valor;
+    }
+
+    public T sacar() {
+        return contenido;
+    }
+}
+
+// Uso:
+Caja<String> caja = new Caja<>();
+caja.guardar("libro");
+String s = caja.sacar();      // no hace falta convertir
+```
+NOTA: El `<>` vacío en new Caja<>() se llama **operador diamante**: Java deduce el tipo a partir de la declaración.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué método devuelve la cantidad de elementos de un ArrayList?
+A: `length`
+B: `length()`
+C: `size()`
+D: `count()`
+CORRECTA: C
+EXPLICACION: Las colecciones usan size(). length es de los arreglos y length() de los String.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para crear la lista y agregar un elemento.
+CODIGO:
+```
+List<String> lista = new [[ArrayList]]<>();
+lista.[[add]]("Java");
+```
+EXPLICACION: ArrayList es la implementación más usada de List, y add agrega al final.
+
+EJERCICIO: frase
+FRASE: Un [[Set]] no permite elementos repetidos.
+OPCIONES: Set | List | ArrayList | arreglo
+EXPLICACION: Si agregas un elemento que ya existe en un Set, simplemente no se agrega.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué pasa con `List<int> numeros = new ArrayList<>();`?
+A: Funciona igual que con Integer
+B: No compila: las colecciones necesitan la clase envoltorio Integer
+C: Crea una lista vacía de ceros
+D: Se convierte en un arreglo
+CORRECTA: B
+EXPLICACION: Los genéricos solo aceptan clases, por eso se usa List<Integer>.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para obtener la edad de "Ana" desde el mapa.
+CODIGO:
+```
+int edad = edades.[[get]]("Ana");
+```
+EXPLICACION: get(clave) devuelve el valor asociado a esa clave.
+
+EJERCICIO: frase
+FRASE: En un HashMap, cada [[clave]] es única.
+OPCIONES: clave | valor | posición | lista
+EXPLICACION: Los valores pueden repetirse, pero las claves no.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué pasa si haces `put` con una clave que ya existe en el HashMap?
+A: Se lanza una excepción
+B: Se guardan los dos valores
+C: Se reemplaza el valor anterior
+D: Se ignora el nuevo valor
+CORRECTA: C
+EXPLICACION: Cada clave es única, así que put reemplaza el valor que tenía.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué colección mantiene sus elementos ordenados y sin repetir?
+A: HashSet
+B: TreeSet
+C: ArrayList
+D: HashMap
+CORRECTA: B
+EXPLICACION: TreeSet no admite duplicados y mantiene el orden natural (por ejemplo, alfabético o numérico).
+
+EJERCICIO: codigo
+PREGUNTA: Completa para revisar si el mapa ya tiene la clave "Eva".
+CODIGO:
+```
+if (edades.[[containsKey]]("Eva")) {
+    System.out.println("Eva ya está registrada");
+}
+```
+EXPLICACION: containsKey devuelve true si la clave existe en el mapa.
+
+EJERCICIO: frase
+FRASE: El símbolo vacío <> en new ArrayList<>() se llama operador [[diamante]].
+OPCIONES: diamante | flecha | genérico | ternario
+EXPLICACION: Con el operador diamante Java deduce el tipo a partir de la declaración.
+
+EJERCICIO: opcion
+PREGUNTA: La lista de enteros `numeros` contiene [10, 20, 30]. ¿Cómo queda después de `numeros.remove(0)`?
+A: [20, 30]
+B: [10, 20, 30]
+C: [10, 30]
+D: Da error
+CORRECTA: A
+EXPLICACION: Con un int como argumento, remove elimina por índice: quita la posición 0, que es el 10.

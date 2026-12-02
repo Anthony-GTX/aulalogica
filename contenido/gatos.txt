@@ -1,0 +1,25 @@
+# ==========================================================================
+#  BASE DE GATOS de AulaLógica
+#  Al registrarse, cada usuario recibe uno de estos gatos AL AZAR.
+#  Se elige entre los que menos se han repetido, para que no salga el mismo.
+#
+#  Formato (8 campos separados por | ):
+#  id | nombre | patrón | color base | color secundario | color extra | ojos | descripción
+#
+#  Patrones: LISO, ATIGRADO, BICOLOR, CALICO, PUNTAS, MANCHAS, GALAXIA
+#  Colores en formato #RRGGBB.
+#  ¡No cambies el "id" de un gato que ya tenga algún usuario!
+# ==========================================================================
+
+mandarina | Mandarina | ATIGRADO | #F4A259 | #D9792B | #FFFFFF | #7BC67E | Atigrado naranja, glotón y muy curioso. Le encanta perseguir errores de compilación.
+nube      | Nube      | ATIGRADO | #A7ADBD | #6B7185 | #FFFFFF | #7FC8F8 | Atigrado gris, tranquilo y observador. Lee cada línea de código dos veces.
+sombra    | Sombra    | LISO     | #2B2838 | #3A3650 | #FFFFFF | #F6C945 | Gato negro elegante de ojos dorados. Programa mejor de noche.
+copito    | Copito    | LISO     | #F4F1FA | #E2DDF0 | #FFFFFF | #6FB7FF | Blanco como la nieve y de ojos azules. Muy ordenado con sus variables.
+moka      | Moka      | PUNTAS   | #F1E4CF | #6B4A35 | #FFFFFF | #5AA9F0 | Siamés conversador. Siempre tiene algo que decir sobre tu código.
+pecas     | Pecas     | CALICO   | #FBF6EE | #F0954A | #2E2B36 | #8CCB5E | Calicó de tres colores, alegre y juguetona. Adora ordenar arreglos.
+domino    | Dominó    | BICOLOR  | #2A2733 | #F4F1FA | #FFFFFF | #8BD17C | Gato esmoquin muy formal. Nunca olvida cerrar sus llaves.
+canela    | Canela    | ATIGRADO | #A9714B | #6E4429 | #FFFFFF | #E3B04B | Atigrado café, cariñoso y paciente. Perfecto para aprender ciclos.
+bruma     | Bruma     | LISO     | #7E8BA6 | #6A7690 | #FFFFFF | #6FD08C | Gris azulado de ojos verdes. Tímido, pero muy leal.
+galleta   | Galleta   | BICOLOR  | #E7B97F | #FFF7EC | #FFFFFF | #8A6BD8 | Crema y blanco, dulce como su nombre. Le encanta que lo acaricien.
+lunar     | Lunar     | MANCHAS  | #F2EEE8 | #3B3646 | #FFFFFF | #E0A84C | Blanco con manchas oscuras. Dice que cada mancha es un bug que ya resolvió.
+cosmos    | Cosmos    | GALAXIA  | #6D4BD8 | #FFF3B0 | #FFFFFF | #7CE7FF | Gato galáctico de pelaje morado con estrellas. ¡Rarísimo!

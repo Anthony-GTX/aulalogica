@@ -1,0 +1,174 @@
+UNIDAD: 13
+TITULO: Streams, lambdas y buenas prácticas
+DESCRIPCION: Escribe código moderno y expresivo para procesar colecciones, y aprende hábitos que hacen tu código fácil de leer.
+OBJETIVO: Escribir expresiones lambda y referencias a métodos.
+OBJETIVO: Filtrar, transformar y resumir colecciones con streams.
+OBJETIVO: Aplicar buenas prácticas de nombres y organización.
+
+LECCION: Expresiones lambda
+TEXTO:
+Una **lambda** es una función corta sin nombre que puedes pasar como dato. Su forma es `(parámetros) -> resultado`.
+CODIGO:
+```
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+List<String> nombres = new ArrayList<>(List.of("Luis", "Ana", "Eva"));
+
+nombres.sort((a, b) -> a.compareTo(b));         // [Ana, Eva, Luis]
+nombres.forEach(n -> System.out.println(n));
+nombres.forEach(System.out::println);           // referencia a método
+
+Predicate<Integer> esPar = n -> n % 2 == 0;
+System.out.println(esPar.test(4));              // true
+```
+TEXTO:
+- Las lambdas funcionan con **interfaces funcionales**: interfaces con un solo método abstracto, como Predicate (recibe un valor y devuelve boolean), Function (transforma un valor) o Comparator (compara dos).
+- `System.out::println` es una **referencia a método**: una forma aún más corta de escribir n -> System.out.println(n).
+NOTA: List.of crea una lista que no se puede modificar. Por eso se copia en un ArrayList antes de ordenarla.
+
+LECCION: Streams
+TEXTO:
+Un **stream** procesa los elementos de una colección como en una línea de producción: tomas la fuente, aplicas operaciones **intermedias** (filter, map, sorted) y terminas con una operación **terminal** (toList, count, sum).
+CODIGO:
+```
+List<Integer> numeros = List.of(5, 12, 8, 3, 20);
+
+List<Integer> resultado = numeros.stream()
+        .filter(n -> n > 6)        // se queda con 12, 8, 20
+        .map(n -> n * 2)           // los duplica: 24, 16, 40
+        .toList();                 // [24, 16, 40]
+
+long pares = numeros.stream().filter(n -> n % 2 == 0).count();   // 3
+int suma = numeros.stream().mapToInt(Integer::intValue).sum();    // 48
+```
+TEXTO:
+- `filter` deja pasar solo los elementos que cumplen la condición.
+- `map` transforma cada elemento.
+- `sorted` los ordena.
+- Las operaciones intermedias no hacen nada hasta que llega una terminal.
+- El stream **no modifica** la colección original: crea un resultado nuevo.
+
+LECCION: Buenas prácticas de programación
+TEXTO:
+Escribes el código una vez, pero lo lees muchas. Estos hábitos lo hacen más claro:
+- **Nombres que expliquen:** `promedioFinal` en lugar de `pf`.
+- **Convenciones de Java:** clases en PascalCase (`CuentaBancaria`), variables y métodos en camelCase (`calcularTotal`), constantes en MAYÚSCULAS (`NOTA_MINIMA`).
+- **Sin números mágicos:** un 0.10 suelto no dice nada; una constante TASA_DESCUENTO sí.
+- **Métodos pequeños** que hagan una sola cosa.
+- **No repetir código:** si copias y pegas, probablemente necesitas un método.
+- **Comentarios que expliquen el porqué**, no lo que ya dice el código.
+CODIGO:
+```
+// Antes: difícil de entender
+static double c(double a) {
+    if (a > 100) {
+        return a - a * 0.1;
+    }
+    return a;
+}
+
+// Después: nombres claros y sin números mágicos
+static final double LIMITE_DESCUENTO = 100;
+static final double TASA_DESCUENTO = 0.10;
+
+static double aplicarDescuento(double total) {
+    if (total <= LIMITE_DESCUENTO) {
+        return total;
+    }
+    return total - total * TASA_DESCUENTO;
+}
+```
+TEXTO:
+Los dos métodos hacen exactamente lo mismo, pero el segundo se entiende sin explicación.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué hace la operación `filter` en un stream?
+A: Ordena los elementos
+B: Se queda solo con los elementos que cumplen una condición
+C: Suma todos los elementos
+D: Borra la colección original
+CORRECTA: B
+EXPLICACION: filter recibe una condición (un Predicate) y deja pasar los elementos que la cumplen.
+
+EJERCICIO: codigo
+PREGUNTA: Completa la lambda que imprime cada nombre.
+CODIGO:
+```
+nombres.forEach(n [[->]] System.out.println(n));
+```
+EXPLICACION: En una lambda la flecha -> separa los parámetros del cuerpo.
+
+EJERCICIO: frase
+FRASE: Una interfaz con un solo método abstracto se llama interfaz [[funcional]].
+OPCIONES: funcional | abstracta | genérica | anónima
+EXPLICACION: Las lambdas solo pueden usarse donde se espera una interfaz funcional.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué devuelve `List.of(1, 2, 3).stream().map(n -> n * n).toList()`?
+A: [1, 2, 3]
+B: [2, 4, 6]
+C: [1, 4, 9]
+D: 14
+CORRECTA: C
+EXPLICACION: map eleva al cuadrado cada número: 1, 4 y 9.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para quedarte solo con los nombres de 3 letras o menos.
+CODIGO:
+```
+List<String> cortos = nombres.stream()
+        .[[filter]](n -> n.length() <= 3)
+        .toList();
+```
+EXPLICACION: filter conserva los elementos que cumplen la condición.
+
+EJERCICIO: frase
+FRASE: Por convención, las constantes se escriben en [[MAYÚSCULAS]] con guiones bajos.
+OPCIONES: MAYÚSCULAS | camelCase | minúsculas | PascalCase
+EXPLICACION: Por ejemplo NOTA_MINIMA o TASA_DESCUENTO.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: Según las convenciones de Java, ¿cuál es un buen nombre para una clase?
+A: `cuentabancaria`
+B: `CuentaBancaria`
+C: `cuenta_bancaria`
+D: `CUENTA_BANCARIA`
+CORRECTA: B
+EXPLICACION: Las clases se nombran en PascalCase: cada palabra empieza con mayúscula.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué devuelve `List.of(4, 7, 10).stream().filter(n -> n % 2 == 0).count()`?
+A: 1
+B: 2
+C: 3
+D: 14
+CORRECTA: B
+EXPLICACION: Los pares son 4 y 10, así que count() devuelve 2.
+
+EJERCICIO: codigo
+PREGUNTA: Completa la referencia a método para imprimir cada nombre.
+CODIGO:
+```
+nombres.forEach(System.out::[[println]]);
+```
+EXPLICACION: System.out::println equivale a la lambda n -> System.out.println(n).
+
+EJERCICIO: frase
+FRASE: En un stream, operaciones como count() o toList() se llaman operaciones [[terminales]].
+OPCIONES: terminales | intermedias | iniciales | lambdas
+EXPLICACION: Las terminales producen el resultado final; filter y map son intermedias.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué es un "número mágico" en el código?
+A: Un número generado al azar
+B: Un valor literal sin explicación que conviene reemplazar por una constante con nombre
+C: Un número muy grande
+D: Un número primo
+CORRECTA: B
+EXPLICACION: Un 0.10 suelto no explica nada; TASA_DESCUENTO dice qué significa y se cambia en un solo lugar.

@@ -1,0 +1,171 @@
+UNIDAD: 8
+TITULO: String y manejo de texto
+DESCRIPCION: Los textos están en todas partes: nombres, mensajes, contraseñas. Aprende a medirlos, cortarlos, compararlos y transformarlos.
+OBJETIVO: Usar los métodos principales de la clase String.
+OBJETIVO: Comparar y buscar dentro de textos.
+OBJETIVO: Construir textos de forma eficiente con StringBuilder.
+
+LECCION: Métodos básicos de String
+TEXTO:
+Un `String` es una secuencia de caracteres. Cada carácter tiene una posición que empieza en 0, igual que en los arreglos.
+CODIGO:
+```
+String s = "Programación";
+
+System.out.println(s.length());          // 12
+System.out.println(s.charAt(0));         // P
+System.out.println(s.indexOf("gra"));    // 3
+System.out.println(s.substring(0, 4));   // Prog
+System.out.println(s.toUpperCase());     // PROGRAMACIÓN
+System.out.println("  hola  ".trim());   // "hola"
+```
+TEXTO:
+- `length()` devuelve la cantidad de caracteres (con paréntesis, a diferencia de los arreglos).
+- `charAt(i)` devuelve el carácter de la posición i.
+- `indexOf(texto)` devuelve la posición donde aparece, o **-1** si no está.
+- `substring(inicio, fin)` corta desde inicio **hasta antes de** fin.
+- `toUpperCase()` y `toLowerCase()` cambian a mayúsculas o minúsculas.
+- `trim()` quita los espacios del inicio y del final.
+NOTA: Los String son **inmutables**: sus métodos no cambian el texto original, devuelven uno nuevo. Si quieres conservar el cambio debes guardarlo: s = s.toUpperCase();
+
+LECCION: Comparar y buscar
+TEXTO:
+Para comparar textos nunca uses `==`. Usa estos métodos:
+CODIGO:
+```
+String a = "Java";
+String b = "java";
+
+a.equals(b);               // false: distinguen mayúsculas
+a.equalsIgnoreCase(b);     // true
+"manzana".compareTo("pera") < 0;   // true: "manzana" va antes en orden alfabético
+
+"hola mundo".contains("mun");      // true
+"archivo.txt".endsWith(".txt");    // true
+"banana".replace("a", "o");        // "bonono"
+
+String[] partes = "ana,luis,eva".split(",");   // {"ana", "luis", "eva"}
+```
+TEXTO:
+- `compareTo` devuelve un número **negativo** si el primer texto va antes, **cero** si son iguales y **positivo** si va después. Sirve para ordenar.
+- `split` corta el texto en un arreglo usando un separador.
+- `isEmpty()` indica si el texto no tiene caracteres; `isBlank()` si está vacío o solo tiene espacios.
+
+LECCION: Recorrer textos y StringBuilder
+TEXTO:
+Puedes recorrer un texto carácter por carácter con un ciclo y charAt:
+CODIGO:
+```
+String palabra = "reconocer";
+int vocales = 0;
+for (int i = 0; i < palabra.length(); i++) {
+    char c = palabra.charAt(i);
+    if ("aeiou".indexOf(c) >= 0) {
+        vocales++;
+    }
+}
+System.out.println(vocales);   // 4
+```
+TEXTO:
+Como los String son inmutables, unir textos dentro de un ciclo crea muchos objetos nuevos. Para eso existe **StringBuilder**, un texto que sí se puede modificar:
+CODIGO:
+```
+StringBuilder sb = new StringBuilder();
+for (int i = 1; i <= 5; i++) {
+    sb.append(i).append(" ");
+}
+String numeros = sb.toString();   // "1 2 3 4 5 "
+
+String alReves = new StringBuilder("reconocer").reverse().toString();
+boolean esPalindromo = "reconocer".equals(alReves);   // true
+```
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué devuelve `"Hola".length()`?
+A: 3
+B: 4
+C: 5
+D: 0
+CORRECTA: B
+EXPLICACION: "Hola" tiene 4 caracteres: H, o, l, a.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para obtener la primera letra del nombre como String.
+CODIGO:
+```
+String inicial = nombre.[[substring]](0, 1);
+```
+EXPLICACION: substring(0, 1) corta desde la posición 0 hasta antes de la 1: la primera letra.
+
+EJERCICIO: frase
+FRASE: Los objetos String son [[inmutables]]: sus métodos devuelven un texto nuevo.
+OPCIONES: inmutables | variables | estáticos | primitivos
+EXPLICACION: Un String nunca cambia; los métodos crean y devuelven un String nuevo.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué devuelve `"Java".charAt(2)`?
+A: 'J'
+B: 'a'
+C: 'v'
+D: Da error
+CORRECTA: C
+EXPLICACION: Posiciones: J=0, a=1, v=2, a=3.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para que la comparación funcione aunque el usuario escriba "salir", "SALIR" o "Salir".
+CODIGO:
+```
+if (respuesta.[[equalsIgnoreCase]]("salir")) {
+    System.out.println("Adiós");
+}
+```
+EXPLICACION: equalsIgnoreCase compara sin importar mayúsculas o minúsculas.
+
+EJERCICIO: frase
+FRASE: Para unir muchos textos dentro de un ciclo conviene usar [[StringBuilder]].
+OPCIONES: StringBuilder | Scanner | Math | Integer
+EXPLICACION: StringBuilder modifica el mismo objeto en lugar de crear un String nuevo en cada vuelta.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué devuelve `"aprendizaje".substring(2, 6)`?
+A: "rend"
+B: "pren"
+C: "rendi"
+D: "aprend"
+CORRECTA: A
+EXPLICACION: Toma desde la posición 2 hasta antes de la 6: r(2), e(3), n(4), d(5).
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuántos elementos tiene el arreglo que devuelve `"a-b-c".split("-")`?
+A: 1
+B: 2
+C: 3
+D: 5
+CORRECTA: C
+EXPLICACION: Se corta en cada guion y quedan tres partes: "a", "b" y "c".
+
+EJERCICIO: codigo
+PREGUNTA: Completa para obtener la posición donde aparece "java" (o -1 si no aparece).
+CODIGO:
+```
+int posicion = texto.[[indexOf]]("java");
+```
+EXPLICACION: indexOf devuelve la posición de la primera aparición, o -1 si no la encuentra.
+
+EJERCICIO: frase
+FRASE: El método trim() elimina los [[espacios]] al inicio y al final del texto.
+OPCIONES: espacios | números | acentos | vocales
+EXPLICACION: trim() quita los espacios en blanco de los extremos, no los del medio.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué devuelve `"Ana".compareTo("Beto")`?
+A: Un número negativo
+B: Cero
+C: Un número positivo
+D: true
+CORRECTA: A
+EXPLICACION: "Ana" va antes que "Beto" en orden alfabético, por eso compareTo devuelve un número negativo.

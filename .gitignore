@@ -1,0 +1,10 @@
+# Archivos compilados
+out/
+bin/
+*.class
+
+# Cuentas y progreso de los usuarios (no se suben al repositorio)
+datos/
+
+# Variables de entorno con contraseñas: NUNCA se suben
+.env

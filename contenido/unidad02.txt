@@ -1,0 +1,180 @@
+UNIDAD: 2
+TITULO: Primer programa, variables, tipos de datos y operadores
+DESCRIPCION: Escribe tu primer programa en Java y aprende a guardar datos en variables y a operar con ellos.
+OBJETIVO: Reconocer la estructura básica de un programa en Java.
+OBJETIVO: Declarar variables con el tipo de dato adecuado.
+OBJETIVO: Usar operadores aritméticos, de comparación y lógicos.
+
+LECCION: Tu primer programa en Java
+TEXTO:
+Todo programa en Java vive dentro de una **clase**, y empieza a ejecutarse en el método **main**.
+CODIGO:
+```
+// Mi primer programa
+public class HolaMundo {
+    public static void main(String[] args) {
+        System.out.println("¡Hola, mundo!");
+        System.out.print("Esto no salta de línea. ");
+        System.out.println("Esto sí.");
+    }
+}
+```
+TEXTO:
+Qué significa cada parte:
+- `public class HolaMundo` define la clase. El archivo **debe llamarse** HolaMundo.java.
+- `public static void main(String[] args)` es el punto de entrada: aquí empieza el programa.
+- `System.out.println(...)` muestra un texto y salta de línea; `System.out.print(...)` no salta.
+- Cada instrucción termina en punto y coma `;` y los bloques se encierran entre llaves `{ }`.
+- `//` inicia un comentario de una línea; `/* ... */` un comentario de varias líneas.
+
+Java distingue mayúsculas de minúsculas: `System` no es lo mismo que `system`.
+
+Para ejecutarlo desde la terminal: `javac HolaMundo.java` compila el código y genera HolaMundo.class (bytecode); luego `java HolaMundo` lo ejecuta en la JVM. VS Code hace ambos pasos cuando pulsas **Run**.
+
+LECCION: Variables y tipos de datos
+TEXTO:
+Una **variable** es un espacio con nombre donde guardas un dato. En Java debes indicar su **tipo**:
+CODIGO:
+```
+int edad = 18;
+double estatura = 1.72;
+float precio = 9.99f;
+char inicial = 'A';
+boolean esEstudiante = true;
+long poblacion = 18_000_000L;
+String nombre = "Ana";
+final double PI = 3.14159;
+```
+TEXTO:
+Java tiene **8 tipos primitivos**:
+- Enteros: `byte`, `short`, `int` (el más usado) y `long`.
+- Decimales: `float` y `double` (el más usado).
+- Un carácter: `char`, con comillas simples: 'A'.
+- Lógico: `boolean`, que solo vale `true` o `false`.
+
+`String` no es primitivo: es una **clase** para guardar texto, con comillas dobles: "Ana".
+
+Reglas para nombrar variables: empiezan con letra, no llevan espacios, no pueden ser palabras reservadas (como `class` o `int`) y se escriben en **camelCase**: `notaFinal`, `esMayorDeEdad`.
+
+Con `final` creas una **constante**: su valor no puede cambiar después.
+
+LECCION: Operadores
+TEXTO:
+Los operadores permiten hacer cálculos y comparaciones:
+- Aritméticos: `+  -  *  /` y `%` (residuo de la división).
+- Asignación: `=`, `+=`, `-=`, `*=`, `/=` y los incrementos `++` y `--`.
+- Comparación: `==  !=  <  >  <=  >=` (devuelven boolean).
+- Lógicos: `&&` (y), `||` (o) y `!` (no).
+CODIGO:
+```
+int a = 7, b = 2;
+System.out.println(a / b);          // 3   (división entera)
+System.out.println(a % b);          // 1   (residuo)
+System.out.println(7.0 / b);        // 3.5 (hay un double)
+System.out.println(a > b && b > 0); // true
+
+int x = 5;
+x += 3;   // x vale 8
+x++;      // x vale 9
+
+double d = 3.9;
+int entero = (int) d;               // 3 (se corta, no se redondea)
+
+System.out.println("Suma: " + a + b);   // Suma: 72  ¡cuidado!
+System.out.println("Suma: " + (a + b)); // Suma: 9
+```
+NOTA: Entre dos enteros, la división `/` descarta los decimales: 7 / 2 da 3. Si necesitas 3.5, al menos uno de los dos debe ser double, por ejemplo 7.0 / 2.
+TEXTO:
+Al sumar un texto con números, Java **concatena** de izquierda a derecha. Por eso "Suma: " + 7 + 2 da "Suma: 72". Usa paréntesis para sumar primero.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué imprime `System.out.println(7 / 2);`?
+A: 3.5
+B: 3
+C: 4
+D: 3.0
+CORRECTA: B
+EXPLICACION: 7 y 2 son enteros, así que la división es entera y se descartan los decimales: el resultado es 3.
+
+EJERCICIO: codigo
+PREGUNTA: Completa el programa para que muestre "Hola" en la consola.
+CODIGO:
+```
+public class Saludo {
+    public static void [[main]](String[] args) {
+        System.out.[[println]]("Hola");
+    }
+}
+```
+EXPLICACION: El método de entrada se llama main y println muestra el texto con un salto de línea.
+
+EJERCICIO: frase
+FRASE: El tipo de dato que solo puede valer verdadero o falso es [[boolean]].
+OPCIONES: boolean | int | String | char
+EXPLICACION: Un boolean solo admite los valores true y false.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuál de estas declaraciones es correcta?
+A: `int numero = "5";`
+B: `String nombre = 'Ana';`
+C: `double precio = 9.99;`
+D: `boolean activo = "true";`
+CORRECTA: C
+EXPLICACION: Un double guarda números con decimales. Los textos van entre comillas dobles y solo se guardan en String; los char usan comillas simples y un solo carácter.
+
+EJERCICIO: codigo
+PREGUNTA: Completa con el operador que obtiene el **residuo** de la división.
+CODIGO:
+```
+int residuo = 17 [[%]] 5;   // residuo vale 2
+```
+EXPLICACION: El operador % devuelve el residuo: 17 dividido para 5 da 3 y sobra 2.
+
+EJERCICIO: frase
+FRASE: Para declarar una constante en Java se usa la palabra [[final]].
+OPCIONES: final | const | static | fixed
+EXPLICACION: Con final el valor no puede cambiar. La palabra const está reservada en Java, pero no se usa.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué imprime `System.out.println("Total: " + 2 + 3);`?
+A: Total: 5
+B: Total: 23
+C: Total: 2 + 3
+D: Da error de compilación
+CORRECTA: B
+EXPLICACION: Java concatena de izquierda a derecha: "Total: " + 2 da "Total: 2" y luego + 3 da "Total: 23".
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuál es un nombre de variable válido en Java?
+A: `2numero`
+B: `mi edad`
+C: `miEdad`
+D: `class`
+CORRECTA: C
+EXPLICACION: Un nombre no puede empezar con número, no puede tener espacios ni ser una palabra reservada. miEdad además sigue la convención camelCase.
+
+EJERCICIO: codigo
+PREGUNTA: Completa para que el promedio conserve los decimales (debe dar 8.666...).
+CODIGO:
+```
+double promedio = (8 + 9 + 9) / [[3.0|3d|3.0d|3D|3.0D]];
+```
+EXPLICACION: Si divides para 3 (entero) la división es entera y da 8. Dividiendo para 3.0 la operación se hace con decimales.
+
+EJERCICIO: frase
+FRASE: La operación 10 % 3 devuelve el [[residuo]] de la división, que es 1.
+OPCIONES: residuo | cociente | doble | promedio
+EXPLICACION: 10 entre 3 da 3 y sobra 1; el operador % devuelve lo que sobra.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuántos tipos de datos primitivos tiene Java?
+A: 4
+B: 6
+C: 8
+D: 10
+CORRECTA: C
+EXPLICACION: byte, short, int, long, float, double, char y boolean. String no es primitivo: es una clase.

@@ -1,0 +1,182 @@
+UNIDAD: 14
+TITULO: Verificación y pruebas: casos normales, límites e incorrectos
+DESCRIPCION: Un programa no está terminado hasta que comprobaste que funciona. Aprende a diseñar casos de prueba y a encontrar errores.
+OBJETIVO: Diseñar casos de prueba normales, límites e incorrectos.
+OBJETIVO: Escribir pruebas automáticas sencillas.
+OBJETIVO: Depurar errores con el depurador de VS Code.
+
+LECCION: Casos de prueba
+TEXTO:
+Un **caso de prueba** indica **una entrada** y **el resultado esperado**. Si el resultado real no coincide, encontraste un error (un «bug»). Veamos un método que decide si una nota aprueba:
+CODIGO:
+```
+static boolean aprueba(double nota) {
+    if (nota < 0 || nota > 10) {
+        throw new IllegalArgumentException("Nota fuera de rango: " + nota);
+    }
+    return nota >= 7;
+}
+```
+TEXTO:
+Para probarlo bien se usan tres tipos de casos:
+- **Normales:** valores típicos. 8.5 debe devolver true; 4 debe devolver false.
+- **Límite:** justo en los bordes, donde suelen esconderse los errores. 7 debe devolver true; 6.99 false; 0 false; 10 true.
+- **Incorrectos:** datos inválidos. -1 y 11 deben lanzar una excepción.
+NOTA: La mayoría de errores aparecen en los límites: usar > en lugar de >=, o < en lugar de <=. Por eso los casos límite nunca deben faltar.
+
+LECCION: Pruebas automáticas sencillas
+TEXTO:
+En lugar de probar a mano cada vez, puedes escribir un programa que pruebe por ti. Así, cada vez que cambies el código, ejecutas las pruebas y sabes al instante si algo se dañó.
+CODIGO:
+```
+static void verificar(String nombre, boolean esperado, boolean obtenido) {
+    if (esperado == obtenido) {
+        System.out.println("OK    " + nombre);
+    } else {
+        System.out.println("FALLA " + nombre + ": se esperaba " + esperado + " y salió " + obtenido);
+    }
+}
+
+public static void main(String[] args) {
+    verificar("nota normal 8.5", true, aprueba(8.5));
+    verificar("límite 7", true, aprueba(7));
+    verificar("justo debajo 6.99", false, aprueba(6.99));
+    try {
+        aprueba(-1);
+        System.out.println("FALLA nota -1: debía lanzar una excepción");
+    } catch (IllegalArgumentException e) {
+        System.out.println("OK    nota -1 lanza excepción");
+    }
+}
+```
+TEXTO:
+En proyectos reales se usa la biblioteca **JUnit**, que es el estándar para pruebas en Java. Hay que agregarla al proyecto (por ejemplo con Maven) y las pruebas se ven así:
+CODIGO:
+```
+@Test
+void notaSieteAprueba() {
+    assertTrue(Calificador.aprueba(7));
+}
+```
+NOTA: Esta aplicación incluye sus propias pruebas automáticas en la clase PruebasAulaLogica: revisan el registro, el desbloqueo de unidades y el gato.
+
+LECCION: Depurar errores
+TEXTO:
+Cuando algo falla:
+- **Lee el mensaje de error completo.** El "stack trace" indica el tipo de excepción y la **línea exacta** donde ocurrió.
+- **Reproduce el error** con un caso de prueba concreto.
+- **Usa el depurador de VS Code:** pon un punto de interrupción con F9 (o clic a la izquierda del número de línea), inicia con F5, avanza línea por línea con F10 (sin entrar a los métodos) o F11 (entrando a ellos) y observa el valor de cada variable.
+
+Errores clásicos de principiante:
+CODIGO:
+```
+int[] datos = {4, 8, 15};
+
+// Error "por uno": i <= datos.length llega a 3 y se sale del arreglo
+for (int i = 0; i <= datos.length; i++) {
+    System.out.println(datos[i]);
+}
+
+// Correcto
+for (int i = 0; i < datos.length; i++) {
+    System.out.println(datos[i]);
+}
+```
+TEXTO:
+Otros errores frecuentes:
+- Usar `=` (asignar) donde querías `==` (comparar).
+- Comparar textos con `==` en lugar de `equals`.
+- Olvidar el `break` en un switch clásico.
+- Dividir dos enteros esperando decimales.
+
+PRACTICA:
+
+EJERCICIO: opcion
+PREGUNTA: Para el método `aprueba(nota)` (notas de 0 a 10, aprueba con 7 o más), ¿cuál es un caso LÍMITE?
+A: 8.5
+B: 7
+C: 4
+D: 25
+CORRECTA: B
+EXPLICACION: 7 está justo en el borde entre aprobar y reprobar. 8.5 y 4 son casos normales y 25 es un caso incorrecto.
+
+EJERCICIO: frase
+FRASE: Un caso de prueba indica la entrada y el resultado [[esperado]].
+OPCIONES: esperado | aleatorio | compilado | final
+EXPLICACION: Comparar el resultado esperado con el real es lo que permite detectar errores.
+
+EJERCICIO: codigo
+PREGUNTA: Completa la comparación del método verificar.
+CODIGO:
+```
+if (esperado [[==]] obtenido) {
+    System.out.println("OK");
+}
+```
+EXPLICACION: Para comparar dos boolean se usa ==. Un solo = sería una asignación.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Cuál es un caso INCORRECTO para `aprueba(nota)`?
+A: 0
+B: 10
+C: -1
+D: 6.99
+CORRECTA: C
+EXPLICACION: -1 está fuera del rango permitido, así que el método debe lanzar una excepción. 0, 10 y 6.99 son casos límite válidos.
+
+EJERCICIO: frase
+FRASE: En VS Code, un punto de [[interrupción]] detiene el programa en una línea para revisar las variables.
+OPCIONES: interrupción | entrada | salida | compilación
+EXPLICACION: Con F9 pones o quitas un punto de interrupción (breakpoint).
+
+EJERCICIO: codigo
+PREGUNTA: Corrige la condición para no salirte del arreglo.
+CODIGO:
+```
+for (int i = 0; i [[<]] datos.length; i++) {
+    System.out.println(datos[i]);
+}
+```
+EXPLICACION: El último índice válido es length - 1, por eso la condición es i < datos.length.
+
+EXAMEN:
+
+EJERCICIO: opcion
+PREGUNTA: Un método acepta edades de 0 a 120. Probar con 0 y con 120 es probar casos...
+A: Normales
+B: Límite
+C: Incorrectos
+D: Aleatorios
+CORRECTA: B
+EXPLICACION: 0 y 120 son los bordes del rango permitido.
+
+EJERCICIO: opcion
+PREGUNTA: ¿Qué error tiene `for (int i = 0; i <= arr.length; i++) { System.out.println(arr[i]); }`?
+A: Ninguno
+B: No imprime el primer elemento
+C: En la última vuelta se sale del arreglo y lanza ArrayIndexOutOfBoundsException
+D: Imprime todo dos veces
+CORRECTA: C
+EXPLICACION: Cuando i vale arr.length ya no existe esa posición. Es el clásico error "por uno".
+
+EJERCICIO: codigo
+PREGUNTA: Completa el caso de prueba: la nota 10 debe aprobar.
+CODIGO:
+```
+verificar("límite 10", [[true]], aprueba(10));
+```
+EXPLICACION: 10 está dentro del rango y es mayor o igual que 7, así que el resultado esperado es true.
+
+EJERCICIO: frase
+FRASE: La biblioteca más usada para pruebas automáticas en Java se llama [[JUnit]].
+OPCIONES: JUnit | Swing | Scanner | Maven
+EXPLICACION: JUnit es el estándar para escribir y ejecutar pruebas en Java. Maven es una herramienta para construir proyectos.
+
+EJERCICIO: opcion
+PREGUNTA: Tu programa se detiene con una excepción y un "stack trace". ¿Qué conviene hacer primero?
+A: Borrar el código y empezar de nuevo
+B: Leer el tipo de error y la línea donde ocurrió
+C: Agregar try-catch vacíos en todo el programa
+D: Reiniciar la computadora
+CORRECTA: B
+EXPLICACION: El stack trace te dice qué pasó y dónde. Atrapar errores sin resolverlos solo los esconde.
